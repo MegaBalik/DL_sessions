@@ -6,6 +6,8 @@ Aktuální grafické podklady a pracovní manuál podle současného webu Digit�
 
 ## Nasazená instance
 
+Aktuální vydání a aktualizace produkčních demo dat: [záznam nasazení 13. 12. 2026](deploy/releases/2026-12-13.md). Níže jsou také historické informace o prvním nasazení.
+
 Veřejná adresa: **https://sessions.rb-now.cz**, nasazeno 12. 11. 2026. Nový účet lze vytvořit přes registraci a začíná s prázdnou evidencí. Produkce používá vlastní databázi; místní účty ani SQLite se nepřenášejí. Následně byl na přání uživatele vytvořen samostatný ukázkový účet `demo` popsaný níže.
 
 Na existujícím serveru `81.2.242.104` aplikace běží pod samostatným systémovým účtem `sessions`: Python 3.12, Gunicorn, PostgreSQL 16 a Nginx. Přesné instalované balíčky jsou v `deploy/requirements-linux.lock`. Pro tuto instanci se používá systemd, nikoli Docker; konfigurace jsou v `deploy/`.
