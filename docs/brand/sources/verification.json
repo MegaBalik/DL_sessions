@@ -1,0 +1,38 @@
+{
+  "verifiedOn": "2026-12-13",
+  "offlineRendering": true,
+  "assetHashesVerified": 11,
+  "viewports": [
+    {
+      "width": 1280,
+      "overflow": false,
+      "imagesLoaded": 10,
+      "fonts": [
+        {
+          "family": "Nunito Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "Open Sans",
+          "status": "loaded"
+        }
+      ]
+    },
+    {
+      "width": 390,
+      "overflow": false,
+      "imagesLoaded": 10,
+      "fonts": [
+        {
+          "family": "Nunito Sans",
+          "status": "loaded"
+        },
+        {
+          "family": "Open Sans",
+          "status": "loaded"
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

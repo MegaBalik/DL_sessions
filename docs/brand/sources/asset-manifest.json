@@ -1,0 +1,90 @@
+[
+  {
+    "file": "logo/digitalni-lektori.svg",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/02/dl-logo.svg",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/svg+xml",
+    "bytes": 4196,
+    "sha256": "2c3e66701801da38bf57e757fa2b85b242750fae5451ebd06b78351b54e25379"
+  },
+  {
+    "file": "logo/website-footer-mark.svg",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/02/dl-logo-vertikal.svg",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/svg+xml",
+    "bytes": 4675,
+    "sha256": "dde1a686aa6db615beccf6f5497c1fa20003e4f6db28f657d58745d6c65e24ad"
+  },
+  {
+    "file": "fonts/nunito-sans-v15-latin-ext-600.woff2",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/02/nunito-sans-v15-latin-ext-600.woff2",
+    "downloadedAt": "2026-12-13",
+    "contentType": "font/woff2",
+    "bytes": 21848,
+    "sha256": "23904e04892298ad88ec8220d0a36de8abc4442a9031a6f971d64d5711a31154"
+  },
+  {
+    "file": "fonts/open-sans-v40-latin-ext-regular.woff2",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/02/open-sans-v40-latin-ext-regular.woff2",
+    "downloadedAt": "2026-12-13",
+    "contentType": "font/woff2",
+    "bytes": 25444,
+    "sha256": "34463eacf6e58258159239a58cbc00efaa9c9d939ece148575466969733251a6"
+  },
+  {
+    "file": "fonts/NunitoSans-OFL.txt",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/nunitosans/OFL.txt",
+    "downloadedAt": "2026-12-13",
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 4393,
+    "sha256": "efbb0c9e864cef973982d9a17567e6be5c3d1759695574586f3f18c7ecca064b"
+  },
+  {
+    "file": "fonts/OpenSans-OFL.txt",
+    "sourceUrl": "https://raw.githubusercontent.com/google/fonts/main/ofl/opensans/OFL.txt",
+    "downloadedAt": "2026-12-13",
+    "contentType": "text/plain; charset=utf-8",
+    "bytes": 4389,
+    "sha256": "fbbbcfef55318de350562559b671360de6d597112ecc5c73881b05092db89602"
+  },
+  {
+    "file": "illustrations/star.webp",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/05/hvezda-usmev-hodiny.webp",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/webp",
+    "bytes": 14454,
+    "sha256": "b4261f39b68116c18e64d42b21085fd7c20b941e2e98fc321acba3290be977b3"
+  },
+  {
+    "file": "illustrations/arrow.webp",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/02/sipka-1-300x96.webp",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/webp",
+    "bytes": 1988,
+    "sha256": "55f9973977b0df558ee7cc6f1c4f7a471e3fe4230c908dbb2d52e91a01ba63a4"
+  },
+  {
+    "file": "illustrations/cat.webp",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/03/kocka.webp",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/webp",
+    "bytes": 15544,
+    "sha256": "3884ca73510c79910b36d2995e9d5c1ba4f5a09ff568f6f3cc31bbe9294ff16a"
+  },
+  {
+    "file": "illustrations/bag.webp",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/03/taska.webp",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/webp",
+    "bytes": 12576,
+    "sha256": "d86fd038aa0d71f45a2ae432470e4ef10c534acce8f81994f8cd744fbb74030c"
+  },
+  {
+    "file": "illustrations/books.webp",
+    "sourceUrl": "https://digitalnilektori.cz/wp-content/uploads/2025/03/knihy.webp",
+    "downloadedAt": "2026-12-13",
+    "contentType": "image/webp",
+    "bytes": 4382,
+    "sha256": "d354308c3905f3f43130f770530daf3859925f072edd9e7bd1384e329e386fdf"
+  }
+]

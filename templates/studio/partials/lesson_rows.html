@@ -1,0 +1,10 @@
+{% load studio_tags %}
+{% for lesson in lessons %}<tr>
+{% if selectable %}<td class="check-cell"><input class="checkbox" type="checkbox" name="lesson_ids" value="{{ lesson.pk }}" form="bulk-invoice" aria-label="Vybrat lekci {{ lesson.number }} studenta {{ lesson.student.name }}"></td>{% endif %}
+<td><a class="person-cell" href="{% url 'student_detail' lesson.student_id %}"><span class="avatar {{ lesson.student.color }}">{{ lesson.student.initials }}</span><span><strong>{{ lesson.student.name }}</strong><small>{{ lesson.student.language }}{% if lesson.student.level %} · {{ lesson.student.level }}{% endif %}</small></span></a></td>
+<td><a href="{% url 'lesson_detail' lesson.pk %}" class="date-link">{{ lesson.date|date:"j. n. Y" }}</a><small class="cell-sub">{{ lesson.duration }} min · lekce {{ lesson.number }}</small></td>
+<td class="content-cell"><a href="{% url 'lesson_detail' lesson.pk %}">{{ lesson.content|default:"Bez poznámky"|truncatechars:65 }}</a></td>
+<td class="nowrap"><strong>{{ lesson.price|money }}</strong></td>
+<td>{% if lesson.status == 'planned' %}<span class="badge blue">Plánovaná</span>{% elif lesson.status == 'cancelled' %}<span class="badge gray">Zrušená</span>{% elif lesson.outstanding <= 0 %}<span class="badge green"><span class="badge-dot"></span>Uhrazeno</span>{% elif lesson.paid > 0 %}<span class="badge gold">Částečně</span>{% else %}<span class="badge gold"><span class="badge-dot"></span>K úhradě</span>{% endif %}</td>
+<td><a class="row-arrow" href="{% url 'lesson_detail' lesson.pk %}" aria-label="Detail lekce {{ lesson.number }} studenta {{ lesson.student.name }}"><svg><use href="#i-arrow"/></svg></a></td>
+</tr>{% endfor %}

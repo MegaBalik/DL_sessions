@@ -1,0 +1,29 @@
+[Unit]
+Description=Sessions Django application
+After=network.target postgresql@16-main.service
+Requires=postgresql@16-main.service
+ConditionPathExists=/srv/sessions/current/config/wsgi.py
+
+[Service]
+Type=simple
+User=sessions
+Group=www-data
+WorkingDirectory=/srv/sessions/current
+EnvironmentFile=/etc/sessions/sessions.env
+Environment=PYTHONDONTWRITEBYTECODE=1
+RuntimeDirectory=sessions
+RuntimeDirectoryMode=0750
+UMask=0027
+ExecStart=/srv/sessions/current/.venv/bin/gunicorn config.wsgi:application --bind unix:/run/sessions/gunicorn.sock --umask 007 --workers 2 --timeout 60 --access-logfile - --error-logfile -
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=75
+PrivateTmp=true
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+RestrictSUIDSGID=true
+ReadWritePaths=/run/sessions
+
+[Install]
+WantedBy=multi-user.target

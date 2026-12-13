@@ -1,0 +1,62 @@
+{% load static studio_tags %}
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0092B3"><meta name="description" content="Váš prostor pro studenty, lekce a platby. Lektorský zápisník od Digitálních lektorů.">
+  <title>{% block title %}Přehled{% endblock %} · Lektorský zápisník</title>
+  <link rel="manifest" href="{% url 'manifest' %}"><link rel="icon" href="{% static 'brand/app-icon.svg' %}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{% static 'brand/logo.png' %}">
+  <link rel="stylesheet" href="{% static 'app.css' %}">
+  <script src="{% static 'vendor/htmx.min.js' %}" defer></script><script src="{% static 'app.js' %}" defer></script>
+</head>
+<body data-user="{{ user.pk|default:'' }}" data-saved-draft="{{ saved_draft_path|default:'' }}">
+<a class="skip-link" href="#main">Přejít na obsah</a>
+<svg class="svg-library" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 21v-2a6.5 6.5 0 0 1 13 0v2M16 4.5a3.5 3.5 0 0 1 0 7M18 15a5 5 0 0 1 3.5 4.8V21"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M12 5v16M3 3c4 0 6 .5 9 2 3-1.5 5-2 9-2v16c-4 0-6 .5-9 2-3-1.5-5-2-9-2z"/></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 7V4H5a3 3 0 0 0 0 6h16v11H5a3 3 0 0 1-3-3V7"/><path d="M21 13h-6v5h6M17 15.5h.1"/></symbol>
+<symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="m9 3-1 3-3 1-2 4 2 2v4l4 2 3-1 3 1 4-2v-4l2-2-2-4-3-1-1-3z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+<symbol id="i-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+<symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 11h18M7 15h2M13 15h2"/></symbol>
+<symbol id="i-external" viewBox="0 0 24 24"><path d="M14 3h7v7M21 3 10 14M10 3H3v18h18v-7"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+<symbol id="i-logout" viewBox="0 0 24 24"><path d="M10 4H4v16h6M10 12h11m-5-5 5 5-5 5"/></symbol>
+</defs></svg>
+{% if user.is_authenticated %}
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="{% url 'dashboard' %}" aria-label="Digitální lektoři — přehled"><img src="{% static 'brand/digitalni-lektori.svg' %}" alt="Logo Digitální lektoři"></a>
+  <div class="workspace-label">LEKTORSKÝ ZÁPISNÍK</div>
+  <nav class="main-nav" aria-label="Hlavní navigace">
+    <a href="{% url 'dashboard' %}" class="{% if current_route == 'dashboard' %}active{% endif %}"><svg><use href="#i-grid"/></svg>Přehled</a>
+    <a href="{% url 'students' %}" class="{% if 'student' in current_route %}active{% endif %}"><svg><use href="#i-users"/></svg>Studenti</a>
+    <a href="{% url 'lessons' %}" class="{% if 'lesson' in current_route %}active{% endif %}"><svg><use href="#i-book"/></svg>Lekce</a>
+    <a href="{% url 'finance' %}" class="{% if current_route == 'finance' or 'payment' in current_route or 'income' in current_route %}active{% endif %}"><svg><use href="#i-wallet"/></svg>Finance</a>
+  </nav>
+  <div class="sidebar-bottom">
+    <div class="sidebar-note"><span class="tiny-mark">¡Hola!</span><p>Méně administrativy.<br>Více prostoru pro výuku.</p><span class="note-line"></span></div>
+    <button class="nav-install" id="install-app" hidden><svg><use href="#i-download"/></svg>Nainstalovat aplikaci</button>
+    <a class="settings-link {% if current_route == 'account' %}active{% endif %}" href="{% url 'account' %}"><svg><use href="#i-settings"/></svg>Nastavení účtu</a>
+    <div class="user-panel"><span class="avatar small blue">{{ user.first_name|default:user.username|first|upper }}</span><a href="{% url 'account' %}"><strong>{{ user.first_name|default:user.username }}</strong><small>Váš osobní prostor</small></a><form action="{% url 'logout' %}" method="post" data-logout>{% csrf_token %}<button class="icon-button" title="Odhlásit se" aria-label="Odhlásit se"><svg><use href="#i-logout"/></svg></button></form></div>
+  </div>
+</aside>
+<div class="app-shell">
+  <header class="topbar"><div class="topbar-left"><button id="mobile-menu" class="icon-button mobile-only" aria-label="Otevřít navigaci" aria-expanded="false" aria-controls="sidebar"><svg><use href="#i-menu"/></svg></button><span>Váš prostor pro výuku</span></div><div class="topbar-right"><span class="today"><svg><use href="#i-calendar"/></svg>{{ today|date:"j. n. Y" }}</span><span class="live-dot"></span><span id="connection-label">Online</span></div></header>
+  <div class="offline-banner" id="offline-banner" hidden>Jste offline. Rozepsané poznámky zůstávají v tomto zařízení. Změny odešlete po připojení.</div>
+  <main id="main" class="main-content">
+    {% if is_demo %}<div class="demo-banner">Ukázkový účet · studenti, lekce i platby jsou smyšlené. <a href="{% url 'account' %}">Váš vlastní účet má samostatná data.</a></div>{% endif %}
+    {% if messages %}<div class="messages" aria-live="polite">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="app-footer"><span>Digitální lektoři <span class="footer-dot">·</span> S lehkostí do další lekce.</span><span>Lektorský zápisník</span></footer>
+</div>
+{% else %}
+<main id="main" class="auth-layout">{% block auth %}{% endblock %}</main>
+{% endif %}
+</body></html>

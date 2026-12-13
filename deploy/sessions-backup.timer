@@ -1,0 +1,10 @@
+[Unit]
+Description=Daily Sessions backup
+
+[Timer]
+OnCalendar=*-*-* 03:20:00 Europe/Prague
+RandomizedDelaySec=600
+Persistent=true
+
+[Install]
+WantedBy=timers.target

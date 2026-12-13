@@ -1,0 +1,18 @@
+[
+  {
+    "url": null,
+    "css": "@font-face { font-family: \"Nunito sans\"; font-weight: 600; font-display: swap; src: url(\"https://digitalnilektori.cz/wp-content/uploads/2025/02/nunito-sans-v15-latin-ext-600.woff2\") format(\"woff2\"); }"
+  },
+  {
+    "url": null,
+    "css": "@font-face { font-family: \"Open sans\"; font-weight: 400; font-display: swap; src: url(\"https://digitalnilektori.cz/wp-content/uploads/2025/02/open-sans-v40-latin-ext-regular.woff2\") format(\"woff2\"); }"
+  },
+  {
+    "url": "https://digitalnilektori.cz/wp-content/uploads/bricks/css/color-palettes.min.css?ver=1791549243",
+    "css": ":root { --bricks-color-yjkiwr: #ac1480; --bricks-color-wxekoe: #95979a; --bricks-color-gndvpx: #0092b3; --bricks-color-ellbij: #1d1d1b; --bricks-color-wxmsqp: #ffe200; --bricks-color-diltte: #dddddd; --bricks-color-fxwtad: #000000; --bricks-color-iitycx: #ffffff; }"
+  },
+  {
+    "url": "https://digitalnilektori.cz/wp-content/uploads/bricks/css/color-palettes.min.css?ver=1791549243",
+    "css": ":root[data-brx-theme=\"dark\"] { --bricks-color-yjkiwr: #ac1480; --bricks-color-wxekoe: #95979a; --bricks-color-gndvpx: #0092b3; --bricks-color-ellbij: #1d1d1b; --bricks-color-wxmsqp: #ffe200; --bricks-color-diltte: #dddddd; --bricks-color-fxwtad: #000000; --bricks-color-iitycx: #ffffff; }"
+  }
+]

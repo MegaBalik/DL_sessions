@@ -1,0 +1,38 @@
+from django.contrib.auth import views as auth_views
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    path("", views.dashboard, name="dashboard"),
+    path("prehledy/", views.reports, name="reports"),
+    path("prihlaseni/", views.ThrottledLoginView.as_view(), name="login"),
+    path("registrace/", views.signup, name="signup"),
+    path("odhlaseni/", auth_views.LogoutView.as_view(), name="logout"),
+    path("ucet/", views.account, name="account"),
+    path("ucet/heslo/", auth_views.PasswordChangeView.as_view(template_name="registration/password_change.html", success_url="/ucet/heslo/hotovo/"), name="password_change"),
+    path("ucet/heslo/hotovo/", auth_views.PasswordChangeDoneView.as_view(template_name="registration/password_done.html"), name="password_change_done"),
+    path("studenti/", views.students, name="students"),
+    path("studenti/novy/", views.student_edit, name="student_create"),
+    path("studenti/<int:pk>/", views.student_detail, name="student_detail"),
+    path("studenti/<int:pk>/upravit/", views.student_edit, name="student_edit"),
+    path("studenti/<int:pk>/archiv/", views.student_archive, name="student_archive"),
+    path("lekce/", views.lessons, name="lessons"),
+    path("lekce/nova/", views.lesson_edit, name="lesson_create"),
+    path("lekce/fakturace/", views.invoice_lessons, name="invoice_lessons"),
+    path("lekce/<int:pk>/", views.lesson_detail, name="lesson_detail"),
+    path("lekce/<int:pk>/upravit/", views.lesson_edit, name="lesson_edit"),
+    path("lekce/<int:pk>/zaplaceno/", views.lesson_paid, name="lesson_paid"),
+    path("finance/", views.finance, name="finance"),
+    path("finance/platba/", views.payment_create, name="payment_create"),
+    path("finance/platby/<int:pk>/", views.payment_detail, name="payment_detail"),
+    path("finance/platby/<int:pk>/storno/", views.payment_void, name="payment_void"),
+    path("finance/prirazeni/<int:pk>/zrusit/", views.allocation_remove, name="allocation_remove"),
+    path("finance/sluzba/", views.income_edit, name="income_create"),
+    path("finance/sluzby/<int:pk>/", views.income_detail, name="income_detail"),
+    path("finance/sluzby/<int:pk>/upravit/", views.income_edit, name="income_edit"),
+    path("finance/kategorie/", views.category_create, name="category_create"),
+    path("smazat/<str:kind>/<int:pk>/", views.delete_record, name="delete_record"),
+    path("export/", views.export_data, name="export_data"),
+    path("sw.js", views.service_worker, name="service_worker"),
+    path("manifest.webmanifest", views.manifest, name="manifest"),
+]
