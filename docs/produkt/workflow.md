@@ -2,7 +2,7 @@
 
 [Specifikace](README.md) · [Rozhodnutí](rozhodnuti.md#d10) · [Otevřené otázky](otazky.md)
 
-Z 20 situací je 19 popsaných. W26 čeká na podklady k importu. [Mapa obrazovek](mapa.md) ukazuje vstupy a návaznosti. Uzavřené workflow označuje dohodnutý základ scénáře. [Otevřené detaily](otazky.md#po-konsolidaci) jsou uvedené zvlášť. [W24 · Export dat](otazky.md#k-pozdějšímu-řešení) je odložený. Počet kroků měříme od konkrétního výchozího místa, aby šlo návrh později ověřit.
+Z 20 situací je 19 popsaných. W26 čeká na podklady k importu. [Mapa obrazovek](mapa.md) ukazuje vstupy a návaznosti. Uzavřené workflow označuje dohodnutý základ scénáře. [Otevřené otázky](otazky.md) jsou uvedené zvlášť. [W24 · Export dat](otazky.md#k-pozdějšímu-řešení) je odložený. Počet kroků měříme od konkrétního výchozího místa, aby šlo návrh později ověřit.
 
 ## Společná osnova
 
@@ -147,7 +147,7 @@ Použije se stávající návrh Karty bez vyhledávacího pole a filtrů.
 | Cíl | Uhradit jednu lekci z nové platby nebo z kreditu. |
 | Minimální počet kroků | Při zápisu zapnout **Zaplaceno** a uložit. U uložené lekce bez volného kreditu stačí jeden až dva kliky. Při volném kreditu navíc vybrat zdroj úhrady. |
 | Potřebné informace | Student, datum a cena lekce. Při volném kreditu nabídnout platby s dostatečným zůstatkem včetně data a dostupné částky i možnost **Nová platba**. Pro použití nižšího zůstatku přejít do Financí podle [W14](#w14). |
-| Výsledek | Při novém příjmu vznikne platba a její přiřazení. Datum při zpětném zápisu řeší [Q15](otazky.md#po-konsolidaci). U existující platby vznikne pouze přiřazení. Opakované odeslání nevytvoří duplicitu. |
+| Výsledek | Při novém příjmu vznikne platba a její přiřazení. U dnešní lekce se použije dnešní datum. U staršího zápisu lze předvyplněné dnešní datum příjmu změnit. U existující platby vznikne pouze přiřazení. Opakované odeslání nevytvoří duplicitu. |
 
 Kliknutím na stav **Zaplaceno** lektor přejde na konkrétní platbu ve Financích. Pokud lekci pokrývá více plateb, uvidí všechny platby k dané lekci. Výběr více lekcí patří výhradně do Financí (W12).
 
@@ -183,7 +183,7 @@ Ve Financích studenta lektor zvolí **Přidat platbu**, zadá částku a ulož�
 | --- | --- |
 | Situace | Platba nebo zbývající kredit pokryje jen část ceny lekce. |
 | Cíl | Zaznamenat skutečně uhrazenou část a zachovat přehled o nedoplatku. |
-| Minimální počet kroků | Ve Financích vybrat platbu a lekci, zkontrolovat částku a potvrdit. Při přechodu z Karty je uložená lekce již vybraná. Pro rozepsanou lekci viz [Q14](otazky.md#po-konsolidaci). |
+| Minimální počet kroků | Ve Financích vybrat platbu a lekci, zkontrolovat částku a potvrdit. Při přechodu z Karty je uložená lekce již vybraná. U rozepsané lekce zvolit **Uložit lekci a přejít do Financí**. Po zrušení volby zůstává formulář rozepsaný. |
 | Potřebné informace | Dostupná částka platby, zbývající cena lekce a nedoplatek po přiřazení. |
 | Výsledek | K lekci se přiřadí jen potvrzená částka. Zbytek lze později doplatit ve Financích. |
 
@@ -227,7 +227,7 @@ Ve Financích studenta lektor zvolí **Přidat platbu**, zadá částku a ulož�
 | --- | --- |
 | Situace | Lektor dokončil překlad, korekturu či jinou službu nebo účtuje storno poplatek. |
 | Cíl | Zapsat službu a její cenu, případně rovnou zaznamenat úhradu. |
-| Minimální počet kroků | Zvolit **Přidat službu**, vybrat kategorii, zadat cenu a uložit. |
+| Minimální počet kroků | V hlavní navigaci otevřít **Služby**, zvolit **Přidat službu**, vybrat kategorii, zadat cenu a uložit. |
 | Potřebné informace | Datum (výchozí dnes), povinná kategorie a cena, volitelný zákazník a popis, přepínač **Zaplaceno** jako u lekce. |
 | Výsledek | Služba vstoupí do přehledu podle data služby. Po výběru studenta se zobrazí také v jeho Financích. Počet lekcí a odučené minuty se nezmění. |
 
@@ -251,7 +251,7 @@ Jediné pole **Zákazník** při psaní nabízí studenty daného lektora. Vazba
 
 **Služba studenta.** Stejně jako u lekce lze použít kredit nebo novou platbu. Ve Financích studenta lze jednou platbou pokrýt služby i lekce a řešit dílčí úhrady.
 
-**Služba bez studenta.** Vstup do evidence a opravy externích úhrad řeší [Q13](otazky.md#po-konsolidaci). Lektor vidí pouze **Zaplaceno / Nezaplaceno**. Volba Zaplaceno vytvoří platbu v celé výši ceny a přiřadí ji této službě. Popis platby převezme jméno zákazníka. Pokud chybí, použije se kategorie a datum služby. Rozhraní nenabízí kredit, zálohy, částečné ani hromadné úhrady.
+**Služba bez studenta.** Detail je dostupný ze Služeb a z přehledu Nezaplaceno. Údaje platby lze opravit nebo celou úhradu po potvrzení smazat bez vzniku kreditu. Lektor vidí pouze **Zaplaceno / Nezaplaceno**. Volba Zaplaceno vytvoří platbu v celé výši ceny a přiřadí ji této službě. Popis platby převezme jméno zákazníka. Pokud chybí, použije se kategorie a datum služby. Rozhraní nenabízí kredit, zálohy, částečné ani hromadné úhrady.
 
 **Kontrolní příklad.** U překladu za 900 Kč bez uvedeného zákazníka z 18. 12. 2026 vznikne po označení Zaplaceno jedna platba 900 Kč s popisem „Překlad – 18. 12. 2026“. Opakované odeslání tutéž platbu nezdvojí.
 
@@ -276,7 +276,7 @@ Jediné pole **Zákazník** při psaní nabízí studenty daného lektora. Vazba
 | --- | --- |
 | Situace | Nový lektor otevírá veřejně dostupný zápisník. |
 | Cíl | Začít s prvním studentem bez povinného nastavování účtu. |
-| Minimální počet kroků | Vyplnit a odeslat registraci, pak zvolit **Přidat prvního studenta** (W01). |
+| Minimální počet kroků | Vyplnit a odeslat registraci, ověřit e-mail a zvolit **Přidat prvního studenta** (W01). |
 | Potřebné informace | E-mail, heslo a zopakování hesla. |
 | Výsledek | Lektor má vlastní prázdný účet. Přivítání s ilustrací po založení prvního studenta zmizí. |
 
@@ -296,6 +296,6 @@ Jediné pole **Zákazník** při psaní nabízí studenty daného lektora. Vazba
 | Potřebné informace | E-mail, nepovinné jméno a příjmení, nepovinná fotka, cena a délka lekce, vlastní kategorie služeb. |
 | Výsledek | Údaje se uloží. Fotku lze nahrát, vyměnit nebo odebrat. Změna předvoleb se týká nových studentů. |
 
-Obnovu přístupu a dopady zrušení účtu řeší [Q16](otazky.md#po-konsolidaci). Samostatné akce umožní změnit heslo, odhlásit se nebo po potvrzení zrušit účet.
+U přihlášení je volba **Zapomenuté heslo**. Všechna heslová pole mají samostatné očičko podle [D27](rozhodnuti.md#d27). Lektor může změnit heslo, odhlásit se nebo po novém ověření totožnosti a výslovném potvrzení zrušit účet. Přihlašovací e-mail se zobrazuje pouze ke čtení. [Šest kroků zrušení účtu](README.md#zrušení-účtu) vyžaduje aktuální heslo, kód z ověřeného e-mailu a konečné potvrzení. Po něm není ochranná lhůta.
 
 **Kontrolní příklad.** Lektor se zaregistruje bez jména i fotky. V záhlaví vidí ikonu účtu. Po nahrání fotky ji nahradí jeho snímek. Po odebrání fotky se opět zobrazí ikona.

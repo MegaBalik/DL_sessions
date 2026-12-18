@@ -14,13 +14,32 @@ Lektor spravuje vlastní účet. Student je evidovaná osoba bez vlastního př�
 
 Registrace je veřejná. Pro cílovou verzi se předběžně počítá s PWA. Podle [W25](workflow.md#w25) stačí e-mail, heslo a zopakování hesla. E-mail slouží k přihlášení. Po registraci se bez průvodce otevře prázdný seznam studentů s přivítáním, ilustrací a tlačítkem **Přidat prvního studenta**. Po založení prvního studenta přivítání zmizí.
 
-Vpravo nahoře otevře lektor přes ikonu účtu nebo vlastní fotku nabídku [Můj účet](workflow.md#w27). Může upravit e-mail, nepovinné jméno a příjmení, nahrát, vyměnit nebo odebrat profilovou fotku a samostatně změnit heslo. Bez fotky se zobrazí výchozí ikona. Fotka je součástí soukromého účtu lektora.
+Vpravo nahoře otevře lektor přes ikonu účtu nebo vlastní fotku nabídku [Můj účet](workflow.md#w27). Může upravit nepovinné jméno a příjmení, nahrát, vyměnit nebo odebrat profilovou fotku a samostatně změnit heslo. Bez fotky se zobrazí výchozí ikona. Fotka je součástí soukromého účtu lektora.
 
 Výchozí cena lekce je 600 Kč a délka 60 minut. Změny předvoleb se promítnou do formuláře pro nové studenty. Nastavení stávajících studentů a uložené lekce zůstanou beze změny. V nabídce účtu lze také přidávat a přejmenovávat vlastní kategorie služeb, odhlásit se a po potvrzení zrušit účet.
 
+### Přístup a ochrana účtu
+
+- Registrace zahrnuje ověření e-mailové adresy. Přihlášení nabízí **Zapomenuté heslo** s obnovou přes e-mail.
+- Každé heslové pole má vlastní tlačítko s ikonou oka, včetně opakování hesla, změny, obnovy a opětovného ověření. Výchozí stav je skrytý. Tlačítko **Zobrazit heslo** / **Skrýt heslo** ovládané i klávesnicí mění jen viditelnost daného pole a neodesílá formulář.
+- Přihlašovací e-mail je v první verzi pouze ke čtení. Obnova zapomenutého hesla používá ověřenou adresu.
+
+### Zrušení účtu
+
+Podle [D28](rozhodnuti.md#d28) má zrušení účtu šest kroků.
+
+1. Lektor dole v nabídce **Můj účet** zvolí **Zrušit účet**.
+2. Aplikace zobrazí důsledky včetně počtu studentů, lekcí a plateb. Upozorní na odstranění služeb, přiřazení, nastavení, fotografie a dalších dat účtu.
+3. Lektor znovu zadá své aktuální heslo. Pole má vlastní přepínač viditelnosti.
+4. Po ověření hesla aplikace odešle jednorázový kód na ověřenou adresu lektora.
+5. Lektor zadá kód. Aplikace ověří jeho platnost pro tento účet a tento požadavek.
+6. Lektor výslovně potvrdí **Nenávratně smazat účet a všechna data**.
+
+Až do posledního potvrzení lze postup ukončit beze změny dat. Chybný, vypršelý ani použitý kód neopravňuje ke smazání. Po dokončení se zruší přístup a aktivní relace, odstraní se účet i související živá data bez sedmidenní ochranné lhůty. Provozní pravidla pro zálohy řeší [Q07](otazky.md#před-nasazením).
+
 ## Úvodní stránka
 
-Po přihlášení se otevře seznam studentů. Výchozí seznam obsahuje aktivní studenty. Lektor může vyhledat jméno a zobrazit neaktivní studenty. Výběrem jména přejde lektor přímo na Kartu studenta. Úvodní stránka nezobrazuje finanční údaje, statistiky ani KPI. Z hlavní navigace jsou jedním kliknutím dostupné **Přehledy** podle [D22](rozhodnuti.md#d22).
+Po přihlášení se otevře seznam studentů. Výchozí seznam obsahuje aktivní studenty. Lektor může vyhledat jméno a zobrazit neaktivní studenty. Výběrem jména přejde lektor přímo na Kartu studenta. Úvodní stránka nezobrazuje finanční údaje, statistiky ani KPI. Hlavní navigace má pořadí **Studenti → Služby → Přehledy**. Služby zobrazují chronologický seznam včetně zaplacených služeb a akci **Přidat službu**. Z přehledu Nezaplaceno lze otevřít detail služby přímo.
 
 ## Přehledy
 
@@ -64,7 +83,9 @@ Podle [D10](rozhodnuti.md#d10) a [D14](rozhodnuti.md#d14) slouží **Zaplaceno**
 
 Částečné úhrady a doplatky se zadávají pouze ve Financích ([D17](rozhodnuti.md#d17)). Pokud chce lektor použít nedostatečný zůstatek, přejde z Karty ke konkrétní lekci ve Financích. Samotný přechod nečerpá kredit ani nevytváří platbu.
 
-U bezplatné lekce či služby nevzniká platba ani dluh. U částečně uhrazené lekce vede doplatek do Financí. Přechod z rozepsané lekce a datum nové platby při zpětném zápisu řeší [Q14 a Q15](otazky.md#po-konsolidaci).
+U bezplatné lekce či služby nevzniká platba ani dluh. U částečně uhrazené lekce vede doplatek do Financí. U rozepsané lekce je k dispozici **Uložit lekci a přejít do Financí**. Po úspěšném uložení se otevřou Finance s vybranou lekcí bez automatické úhrady. Zrušení volby ponechá formulář rozepsaný.
+
+Nová rychlá platba za dnešní lekci má dnešní datum. U zpětně zapsané lekce nebo služby může lektor před potvrzením upravit datum přijetí předvyplněné dnešním dnem. Čerpání kreditu zachovává původní datum platby.
 
 Kliknutím na **Zaplaceno** u uhrazené lekce se ve Financích otevře příslušná platba. Při více platbách se zobrazí přehled všech plateb k této lekci. Výběr více lekcí k úhradě je dostupný pouze ve Financích. Podrobnosti viz [W11](workflow.md#w11).
 
@@ -93,7 +114,7 @@ Platbu předem lektor uloží ve stejném formuláři bez výběru lekcí. Celá
 
 ### Úhrady ostatních služeb
 
-Podle [W19](workflow.md#w19) lze službu přiřazenou studentovi uhradit z jeho kreditu, novou platbou nebo společně s lekcemi ve Financích. U služby bez vazby na studenta jsou k dispozici pouze možnosti **Zaplaceno / Nezaplaceno**. Při úhradě vznikne samostatná platba na celou cenu služby. Pokud zákazník chybí, platbu popíše kategorie a datum služby. Umístění evidence externích služeb a opravy těchto plateb řeší [Q13](otazky.md#po-konsolidaci).
+Podle [W19](workflow.md#w19) lze službu přiřazenou studentovi uhradit z jeho kreditu, novou platbou nebo společně s lekcemi ve Financích. U služby bez vazby na studenta jsou k dispozici pouze možnosti **Zaplaceno / Nezaplaceno**. Při úhradě vznikne samostatná platba na celou cenu služby. Pokud zákazník chybí, platbu popíše kategorie a datum služby. V detailu externí služby lze opravit údaje platby nebo po potvrzení smazat celou úhradu. Služba zůstane nezaplacená a nevznikne volný kredit.
 
 ## Jak se počítají peníze
 

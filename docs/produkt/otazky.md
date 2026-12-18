@@ -11,20 +11,9 @@
 | Q09 | Potřebují lektoři, jejichž mateřštinou je španělština, také španělskou verzi rozhraní? | Zjistit u Íčka, kolik takových lektorů bude zápisník používat a zda jim vyhovuje čeština. Předmětem výuky je vždy španělština bez ohledu na jazyk rozhraní. |
 | Q10 | Potřebuje lektor na kartě studenta samostatný odkaz na společnou tabuli? | Při přípravě na lekci (W05) ověřit, zda se studentem používá stálou tabuli a odkud ji otevírá. Zatím odkaz na kartě nebude. |
 
-## Po konsolidaci
-
-Následující návrhy z 18. 12. 2026 čekají na rozhodnutí. [Mapa](mapa.md) je odlišuje od schválených cest.
-
-| ID | Co chybí | Doporučené řešení k diskusi |
-| --- | --- | --- |
-| Q13 | Kde lektor najde služby bez studenta, včetně již zaplacených, a opraví jejich úhradu? W16, W17, W19, W22 | Přidat do hlavní navigace **Služby**. Detail otevřít i z Nezaplaceno. U externí služby umožnit opravit údaje platby a po potvrzení smazat celou související úhradu. Nenechávat volný kredit bez studenta. |
-| Q14 | Jak pokračovat z nové, dosud neuložené lekce do Financí při nedostatečném kreditu? W07, W11, W14 | Nabídnout **Uložit lekci a přejít do Financí**. Po úspěšném uložení otevřít vybranou lekci bez automatické úhrady. Při zrušení zachovat rozepsaný formulář. |
-| Q15 | Jaké datum má nová platba při zpětném zápisu? W07, W11, W19, W21 | U dnešní lekce zachovat rychlou úhradu s dnešním datem. U staršího zápisu nabídnout upravitelné datum přijetí s výchozím dneškem. Při čerpání kreditu zůstane datum původní platby. |
-| Q16 | Jak obnovit přístup, ověřit změnu e-mailu a co přesně znamená zrušení účtu s historií? W25, W27 | Před veřejným spuštěním dohodnout obnovu hesla, ověření adresy, potvrzení totožnosti a rozsah odstranění dat, fotky a konceptů. Rozlišit živá data a zálohy. |
-
 ## Před nasazením
 
-**Q07 · Obnova při ztrátě serveru.** Záloha bude na jiném serveru. Zbývá nastavit zálohování, určit přípustnou ztrátu dat a dobu obnovy a vyzkoušet obnovu ze zálohy.
+**Q07 · Obnova při ztrátě serveru.** Záloha bude na jiném serveru. Zbývá nastavit zálohování, určit přípustnou ztrátu dat a dobu obnovy a vyzkoušet obnovu ze zálohy. Stanovit dobu uchování záloh a ověřit, že obnovení zálohy nevrátí zrušený účet do provozu.
 
 ## K pozdějšímu řešení
 
@@ -36,6 +25,10 @@ Následující návrhy z 18. 12. 2026 čekají na rozhodnutí. [Mapa](mapa.md) j
 - **Q05** – Zda a jak posílat notifikace. Do té doby žádné notifikace.
 
 ## Uzavřené otázky
+
+- **Q16 · 18. 12. 2026** – Ověření e-mailu a obnova hesla ano. Přihlašovací e-mail zatím pouze ke čtení. [Zrušení účtu](README.md#zrušení-účtu) v šesti krocích bez ochranné lhůty. [D27](rozhodnuti.md#d27) a [D28](rozhodnuti.md#d28)
+
+- **Q13–Q15 · 18. 12. 2026** – Služby v hlavní navigaci, uložení lekce před přechodem do Financí a datum zpětně zapsané úhrady. [D26](rozhodnuti.md#d26)
 
 - **Q12 · 18. 12. 2026** – Částečné úhrady i doplatky řeší lektor pouze ve Financích. Z Karty lze přejít přímo k dané lekci ve Financích. [D17](rozhodnuti.md#d17)
 - **Q11 · 18. 12. 2026** – Rychlá úhrada jedné lekce používá novou nebo existující platbu. Stav Zaplaceno otevírá příslušnou platbu či platby ve Financích. [D14](rozhodnuti.md#d14)

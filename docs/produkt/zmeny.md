@@ -4,9 +4,17 @@
 
 ## Nevydáno
 
+### 18. 12. 2026 · uzavřena Q16
+
+[D28](rozhodnuti.md#d28) stanoví přihlašovací e-mail pouze ke čtení a šest kroků zrušení účtu bez ochranné lhůty.
+
+### 18. 12. 2026 · upřesnění po revizi
+
+[D26](rozhodnuti.md#d26) uzavírá Q13–Q15. [D27](rozhodnuti.md#d27) doplňuje viditelnost hesel, ověření adresy, obnovu hesla a ochranu při zrušení účtu. Následné rozhodnutí je v D28.
+
 ### 18. 12. 2026 · konsolidace specifikace
 
-Doplněna [mapa obrazovek](mapa.md), [revize](revize.md) a pravidla pro [převod dat](datovy-model.md#převod-ze-současné-databáze). Čtyři návrhy k rozhodnutí jsou v [Q13–Q16](otazky.md#po-konsolidaci). Úpravy dokumentace nemění aplikaci ani uložená data.
+Doplněna [mapa obrazovek](mapa.md), [revize](revize.md) a pravidla pro [převod dat](datovy-model.md#převod-ze-současné-databáze). Následně jsme uzavřeli [Q13–Q16](otazky.md#uzavřené-otázky). Úpravy dokumentace nemění aplikaci ani uložená data.
 
 ### 18. 12. 2026 · průběh návrhu od nejnovějších rozhodnutí
 

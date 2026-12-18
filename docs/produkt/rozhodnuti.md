@@ -121,6 +121,18 @@ Při budoucí migraci zachovat obsah popisů i poznámek, existující kategorie
 
 Změny čekají na implementaci. Před přechodem na přihlašování e-mailem ověřit účty s chybějícími či shodnými adresami a zachovat přístup ke stávajícím datům.
 
+## D26
+
+**Služby a platby.** Radim 18. 12. 2026 schválil návrhy z revize [Q13–Q15](otazky.md#uzavřené-otázky). Služby mají vlastní místo v hlavní navigaci včetně oprav externích úhrad. Při nedostatečném kreditu lze novou lekci nejprve uložit a pokračovat ve Financích bez automatického čerpání. U zpětného zápisu lze upravit předvyplněné dnešní datum nové platby. Použití kreditu nemění datum původního příjmu. Ověření popisují [kontrolní scénáře](revize.md#kontrolní-scénáře-pro-prototyp-a-implementaci).
+
+## D27
+
+**Ochrana účtu a heslová pole.** Radim 18. 12. 2026 potvrdil ověřování adresy, obnovu hesla a důkladně zabezpečené zrušení účtu. Každé heslové pole dostane vlastní přepínač viditelnosti. Upřesňuje [D25](#d25). Změnu přihlašovací adresy a postup odstranění dat upřesňuje [D28](#d28).
+
+## D28
+
+**Uzavření Q16.** Radim 18. 12. 2026 schválil přihlašovací e-mail pouze ke čtení a [šest kroků pro zrušení účtu](README.md#zrušení-účtu). Opětovné zadání hesla, jednorázový kód z ověřené schránky a výslovné potvrzení mají zabránit omylu i zneužití otevřené relace. Sedmidenní ochrannou lhůtu nezavádíme. Ověření adresy a obnova hesla zůstávají podle [D27](#d27). Týká se W25, W27 a F01. Čeká na implementaci.
+
 ## Další záznam
 
 Použij další číslo D a krátký název. Uveď datum, stav (navrženo / schváleno / platí / nahrazeno / zamítnuto), kdo rozhodl a odkaz na zdroj. Doplň související Q a F, zvažované možnosti, důvod volby, dopady na stávající data a způsob ověření. Neznámé údaje označ jako nedoložené.

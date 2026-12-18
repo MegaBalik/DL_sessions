@@ -17,9 +17,9 @@
 | Výdělky, příjmy a dluhy používají jiná období. | Měsíc a Rok rozlišují výkon a skutečný příjem. Nezaplaceno ukazuje zbývající částky ze všech období včetně neaktivních studentů. | W20–W23, D23 |
 | Starší dokumentace uváděla fakturaci a export jako součást cílové verze. | Fakturace je vyřazena. Export je odložen. Předvolby a fotka patří do účtu lektora. | D08, D24, W25, W27 |
 
-## Co vyžaduje rozhodnutí
+## Výsledek konsolidace
 
-[Q13–Q16](otazky.md#po-konsolidaci) zaznamenávají čtyři mezery. Q13 řeší služby mimo studenta a opravy jejich úhrad. Q14 řeší přechod do Financí u rozepsané lekce. Q15 řeší datum peněz u zpětných zápisů. Q16 se týká životního cyklu účtu. Návrhy u otázek nejsou schválené požadavky.
+[D26](rozhodnuti.md#d26) uzavírá Q13–Q15. [D27](rozhodnuti.md#d27) a [D28](rozhodnuti.md#d28) uzavírají Q16. Přihlašovací e-mail je pouze ke čtení.
 
 ## Kontrolní scénáře pro prototyp a implementaci
 
@@ -27,6 +27,11 @@ Jde o očekávané výsledky budoucího ověření. Kontrola dokumentace sama fu
 
 | Zkouška | Očekávaný výsledek |
 | --- | --- |
+| Zrušit přechod do Financí a potom jej potvrdit u nové lekce | Po zrušení zůstane koncept. Po potvrzení vznikne jedna lekce bez platby a otevřou se její Finance. |
+| Zapsat prosincovou službu v lednu a zadat prosincové datum platby | Platba se započítá do prosince. Po smazání úhrady v detailu externí služby se obnoví nedoplatek bez kreditu. |
+| Přepínat viditelnost dvou hesel na jednom formuláři | Obě začínají skrytá. Každé očičko ovládá jen své pole. Přepnutí klávesnicí neodešle formulář. |
+| Ve zkušebním účtu projít zrušení až po zadání kódu a vrátit se | Účet i data zůstávají. Chybný, vypršelý či opakovaně použitý kód nesmí umožnit smazání. |
+| Dokončit šest kroků na zkušebním účtu s lekcemi a platbami | Ověřit odstranění dat účtu, ukončení relací a zachování dat druhého lektora. Starou relací nelze účet obnovit. |
 | Založit účet, studenta jen jménem a první lekci bez textů | Přivítání zmizí, otevře se Karta. Lekce převezme 600 Kč a 60 minut. Bez úhrady nevznikne příjem. |
 | Změnit předvolby lektora, potom cenu jednoho studenta | Dřívější lekce zachová cenu. Nová lekce použije cenu studenta. Nový student převezme předvolby lektora. |
 | Zneaktivnit posledního studenta s dluhem | Historie je dosažitelná přes filtr neaktivních. Přehled Nezaplaceno ho dál zahrnuje. |
