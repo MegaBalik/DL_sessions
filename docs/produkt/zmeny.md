@@ -2,7 +2,47 @@
 
 [Specifikace](README.md) · [Rozhodnutí](rozhodnuti.md) · [Otázky](otazky.md)
 
-## 18. 12. 2026 · dokumentace
+## Nevydáno
+
+### 18. 12. 2026 · konsolidace specifikace
+
+Doplněna [mapa obrazovek](mapa.md), [revize](revize.md) a pravidla pro [převod dat](datovy-model.md#převod-ze-současné-databáze). Čtyři návrhy k rozhodnutí jsou v [Q13–Q16](otazky.md#po-konsolidaci). Úpravy dokumentace nemění aplikaci ani uložená data.
+
+### 18. 12. 2026 · průběh návrhu od nejnovějších rozhodnutí
+
+Uzavřeny W25 a W27 podle [D25](rozhodnuti.md#d25). Specifikace zahrnuje veřejnou registraci, první spuštění a správu účtu včetně volitelné profilové fotky lektora.
+
+Podle [D24](rozhodnuti.md#d24) se export W24 odkládá. V aktuálním rozsahu je 20 workflow.
+
+Uzavřeny [W20–W23](workflow.md#přehledy). Podle [D23](rozhodnuti.md#d23) mají Přehledy tři záložky, sbalený měsíční rozpis podle studentů a jeden roční graf.
+
+Podle [D22](rozhodnuti.md#d22) bude úvodní stránkou seznam studentů bez financí a KPI. Přehledy pro W20–W23 se navrhují společně.
+
+Uzavřeno [W19](workflow.md#w19). Služby bez studenta mají jednoduchou volbu Zaplaceno / Nezaplaceno podle [D21](rozhodnuti.md#d21).
+
+Podle [D20](rozhodnuti.md#d20) se W18 sloučilo s W17. Zápis ostatních služeb má jeden volitelný popis a jedno pole zákazníka. Zůstává 21 samostatných scénářů.
+
+Uzavřeno [W16](workflow.md#w16). Podle [D19](rozhodnuti.md#d19) lze platbu s přiřazeními upravit nebo po potvrzení trvale smazat.
+
+Uzavřeno [W15](workflow.md#w15). Finance studenta mají dvě stálé sekce a volitelnou sekci služeb podle [D18](rozhodnuti.md#d18).
+
+Uzavřeny W14 a Q12. Částečné úhrady i doplatky patří podle [D17](rozhodnuti.md#d17) výhradně do Financí.
+
+W13 je podle [D16](rozhodnuti.md#d16) variantou W12. Zůstává 22 samostatných scénářů. Při zápisu lekce se kredit nabízí až po volbě Zaplaceno.
+
+Uzavřeno [W12](workflow.md#w12). Lektor vybírá lekce ručně, způsob úhrady je volitelný podle [D15](rozhodnuti.md#d15).
+
+Uzavřeny W11 a Q11 podle [D14](rozhodnuti.md#d14). Karta umožní rychlou úhradu jedné lekce a proklik na platbu. Hromadné přiřazení patří do Financí. Částečné úhrady zůstávají k projednání ve W14 pod Q12.
+
+Zpětný zápis W08 se sloučil s [W07](workflow.md). Zůstává 23 samostatných scénářů s původními čísly.
+
+Uzavřeno [W05](workflow.md#w05). Podle [D13](rozhodnuti.md#d13) se lektor připravuje přímo v historii lekcí. Záložky mají pořadí Karta → Finance → Profil.
+
+Podle [D12](rozhodnuti.md#d12) má karta studenta tři samostatně upravitelné sekce. V profilu zbývají dvě pole. Odkaz na společnou tabuli se řeší v Q10.
+
+Upřesněno založení studenta podle [D11](rozhodnuti.md#d11) a předvolby lektora v datovém modelu. Přidána Q09 o španělské verzi rozhraní.
+
+Přidán [přehled 24 workflow](workflow.md) a popis rychlé úhrady jedné lekce podle [D10](rozhodnuti.md#d10).
 
 Uzavřena Q08 podle [D09](rozhodnuti.md#d09). Specifikace nově obsahuje [cílový datový model](datovy-model.md). Každá lekce představuje odučenou výuku, případný storno poplatek je ostatní službou. Změna se týká pouze dokumentace.
 
