@@ -2,7 +2,7 @@
 
 Závaznou vizuální referencí pro další úpravy aplikace je současný web https://digitalnilektori.cz/. Tento pracovní manuál zachycuje jeho stav ověřený 13. 12. 2026 na stránkách Úvod, Kurzy a Kontakt. Není původním oficiálním brand manuálem značky.
 
-**Vizuální manuál otevřete v [manual.html](manual.html).** Funguje lokálně, bez připojení. Podklady zatím nejsou připojené k aplikaci.
+**Vizuální manuál otevřete v [manual.html](manual.html).** Funguje lokálně, bez připojení. Podklady byly použity v [prosincovém vydání](../../deploy/releases/2026-12-13.md).
 
 ## Platné podklady
 
@@ -43,7 +43,7 @@ Pracovní pravidla pro příští úpravu: hlavní logo nepřepisovat běžným 
 - Tlačítka: Open Sans, požadovaná CSS váha 900, 16 px / 25,6 px, verzálky, prostrkání 2 px. Web přitom deklaruje pouze soubor Open Sans 400; požadavek na 900 není doložen samostatným staženým řezem. Ukázky záměrně zachovávají chování webu.
 - Na úvodu při šířce 1440 px: H1 39,3 px, hlavní H2 43,3 px, H3 23,3 px. Při šířce 390 px: H1 přibližně 28,10 px, hlavní H2 22,77 px. Velikosti jsou kontextové a responzivní, nikoli pevná univerzální hierarchie. Například H2 na Kontaktu má jinou velikost.
 
-Pro čitelnou aplikaci bude potřeba navrhnout vlastní měřítko tabulek, formulářů a mobilního rozhraní se zachováním těchto rodin písem. V této etapě se měřítko aplikace nemění.
+Aplikace používá vlastní velikosti písma a ovládacích prvků pro tabulky, formuláře a mobilní rozhraní.
 
 ## Tlačítka a vizuální styl
 

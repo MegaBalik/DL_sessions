@@ -1,5 +1,7 @@
 # Lektorský zápisník
 
+[Produktová specifikace](docs/produkt/README.md) · [Rozhodnutí](docs/produkt/rozhodnuti.md) · [Otevřené otázky](docs/produkt/otazky.md) · [Změny](docs/produkt/zmeny.md)
+
 Česká PWA pro samostatné lektory. Vychází z evidence v `docs/source` a používá současné webové logo, paletu, Nunito Sans a Open Sans. Každý účet má vlastní studenty, lekce, služby, platby a historii změn.
 
 Aktuální grafické podklady a pracovní manuál podle současného webu Digitálních lektorů jsou v [`docs/brand/`](docs/brand/README.md), viz [vizuální manuál](docs/brand/manual.html). Vzhled aplikace byl podle nich sjednocen 13. 12. 2026: slovní logo, písma, paleta, tlačítka a ilustrace. Ikona PWA používá originální sekundární značku z patičky webu na bílém čtvercovém podkladu. Velikosti textu a ovládacích prvků jsou přizpůsobené aplikaci. Funkční workflow zůstává stejné; verze cache statických souborů byla zvýšena kvůli novým podkladům.
@@ -105,8 +107,8 @@ Admin umožňuje servisní prohlížení evidence, změny probíhají přes vali
 
 ## Další etapa
 
-Import vyplněných kopií Excelu s náhledem a kontrolou duplicit, opakované lekce a kalendář, studentský portál, připomínky a napojení fakturace. Dodaný Excel je prázdná šablona; v první verzi se z něj nevytváří 30 prázdných studentů.
+Možné směry dalšího vývoje a jejich stav sledujeme v [otevřených otázkách](docs/produkt/otazky.md). Dodaný Excel je prázdná šablona; v první verzi se z něj nevytváří 30 prázdných studentů.
 
 ## Závislosti a podklady
 
-Backend: Django 5.2 LTS, PostgreSQL/SQLite, WhiteNoise, Gunicorn (Linux), Waitress (Windows). Frontend: Django šablony, HTMX 2.0.8 a vlastní CSS/JavaScript. Přesné ověřené Python balíčky jsou v `requirements-lock.txt`. Původní PNG z `docs/source` se používají beze změny, SVG ikona pouze obaluje dodané logo pro škálování. Nunito má licenci SIL OFL v `static/fonts/OFL.txt`; HTMX používá licenci Zero-Clause BSD, viz `static/vendor/LICENSE.htmx.txt`.
+Backend: Django 5.2 LTS, PostgreSQL/SQLite, WhiteNoise, Gunicorn (Linux), Waitress (Windows). Frontend: Django šablony, HTMX 2.0.8 a vlastní CSS/JavaScript. Přesné ověřené Python balíčky jsou v `requirements-lock.txt`. Aktuální logo, ikonu, písma a licence popisují [grafické podklady](docs/brand/README.md). HTMX používá licenci Zero-Clause BSD, viz `static/vendor/LICENSE.htmx.txt`.

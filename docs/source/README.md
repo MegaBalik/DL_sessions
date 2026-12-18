@@ -9,4 +9,4 @@ Tato složka uchovává originální podklady, ze kterých vznikla první verze 
 - `digitalni lektori.docx`: předchozí grafické zadání. Nunito a odstíny `#009DBA`, `#FEE300`, `#AA2290` již nejsou závazným zadáním nové grafiky.
 - `Přehled lekcí a výdělků - BONUS.xlsx`: nadále obsahový a funkční podklad pro evidenci. Pro novou grafiku se logo a typografie řídí webem.
 
-Kopie některých PNG v `static/brand/` nadále obsluhují dosavadní vzhled aplikace. Jejich výměna patří do následující etapy.
+Aktuální vzhled aplikace popisuje [rozhodnutí D05](../produkt/rozhodnuti.md).
