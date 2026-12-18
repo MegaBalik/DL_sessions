@@ -2,18 +2,23 @@
 
 [Specifikace](README.md) · [Rozhodnutí](rozhodnuti.md) · [Změny](zmeny.md)
 
-Založeno 18. 12. 2026. Všechny položky níže jsou otevřené. Pořadí neurčuje prioritu. Termíny ani odpovědné osoby zatím nejsou přidělené.
+## Produkt
 
-| ID | Co rozhodnout | Co zjistit před rozhodnutím | Dopad |
-| --- | --- | --- | --- |
-| Q01 | Který problém lektorů má vyřešit příští verze? | Porovnat četnost ručního přepisu, plánování a dohledávání úhrad. Vybrat jeden konkrétní postup a měřítko zlepšení. | Rozsah příští verze |
-| Q02 | Jak poznat při importu Excelu stejného studenta nebo lekci? | Na anonymizované vyplněné kopii ověřit shodná jména, prázdné listy, změny cen a opakovaný import. Určit, co potvrdit v náhledu. | F02–F04, D01 |
-| Q03 | Má kalendář evidovat i čas a opakování? | Rozhodnout, zda změna jedné hodiny ovlivní budoucí výskyty a jak zachovat odučené lekce. | F03–F04, D02 |
-| Q04 | Co smí student v případném portálu vidět? | Rozdělit úkoly, odkazy, finance a soukromé poznámky. Určit, jak přístup udělit a odebrat. | F01–F03, D01 |
-| Q05 | Komu a kdy posílat připomínky? | Rozlišit upozornění lektorovi a zprávy studentům. Vybrat kanál a chování při zrušení lekce nebo úhradě. | F04, F07, Q03 |
-| Q06 | Stačí export pro fakturaci, nebo je potřeba propojení s konkrétní službou? | Zjistit používaný systém, směr přenosu a pravidla pro opravy a opakované odeslání. | F08–F10, D02 |
-| Q07 | Jak zajistit obnovu při ztrátě celého serveru? | Ověřit aktuální umístění záloh. Podle [provozního popisu](../../README.md#nasazená-instance) jsou na stejném serveru. Určit přijatelnou ztrátu dat, čas obnovy a způsob zkoušky. | Provoz všech účtů |
+| ID | Otázka | Další krok |
+| --- | --- | --- |
+| Q01 | Jak ověříme, že se zápisník používá snáz? | Cílem je zjednodušit práci z karty studenta. Zbývá vybrat první postup a měřítko zlepšení. |
+| Q02 | Potřebují lektoři import z Excelu? | Radim zjistí od Íčka, jak lektoři sešit používají. Pokud bude import užitečný, vyřešíme rozpoznání stejných studentů a lekcí při opakovaném importu. |
+
+## Před nasazením
+
+**Q07 · Obnova při ztrátě serveru.** Záloha bude na jiném serveru. Zbývá nastavit zálohování, určit přípustnou ztrátu dat a dobu obnovy a vyzkoušet obnovu ze zálohy.
+
+## Odloženo do návrhu modulu kalendáře
+
+- **Q03** – Jak pracovat s časy, opakováním a změnami událostí v externím kalendáři? Volitelný čas u odučené lekce už řeší [D07](rozhodnuti.md).
+- **Q05** – Zda a jak posílat notifikace. Do té doby žádné notifikace.
 
 ## Uzavřené otázky
 
-Zatím žádné. Při uzavření sem přesuň řádek se stejným ID, datem, výsledkem a odkazem na D nebo doklad. U odložené otázky místo uzavření doplň podmínku návratu.
+- **Q08 · 18. 12. 2026** – Každá zapsaná lekce je odučená. Storno bez poplatku se nezapisuje, poplatek patří do ostatních služeb. [D09](rozhodnuti.md#d09)
+- Q04 a Q06 byly vyřazeny 18. 12. 2026. Viz [rozhodnutí D08](rozhodnuti.md#d08).

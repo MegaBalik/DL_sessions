@@ -4,6 +4,8 @@
 
 ## 18. 12. 2026 · dokumentace
 
+Uzavřena Q08 podle [D09](rozhodnuti.md#d09). Specifikace nově obsahuje [cílový datový model](datovy-model.md). Každá lekce představuje odučenou výuku, případný storno poplatek je ostatní službou. Změna se týká pouze dokumentace.
+
 Vznikla společná specifikace F01–F12, zpětný zápis D01–D06 a seznam Q01–Q07. Sjednoceny odkazy na aktuální grafické podklady. Chování aplikace ani data se nezměnily.
 
 ## 13. 12. 2026 · vzhled a demo
