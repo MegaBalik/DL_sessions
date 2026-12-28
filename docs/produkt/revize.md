@@ -1,4 +1,6 @@
-# Revize produktu · 18. 12. 2026
+# Historická revize produktu před D30 · 18. 12. 2026
+
+Původní příklady dělených úhrad a kreditu byly nahrazeny podle [D30](rozhodnuti.md#d30). Aktuální kontrolní postupy jsou v [návodu aplikace](../../zapisnik/README.md#co-vyzkoušet).
 
 [Specifikace](README.md) · [Mapa obrazovek](mapa.md) · [Datový model](datovy-model.md) · [Otázky](otazky.md)
 
@@ -43,7 +45,9 @@ Jde o očekávané výsledky budoucího ověření. Kontrola dokumentace sama fu
 | Přijmout zálohu v prosinci a učit v lednu | Ověřit [číselný příklad](README.md#kontrolní-příklad-přes-hranici-roku) i při odebrání přiřazení a smazání platby. |
 | Při rozepsaném formuláři ztratit připojení a přepnout účet | Obnovení konceptu vyžaduje původní účet. Po odhlášení se koncept odstraní. Peníze se nikdy neodešlou automaticky. |
 
-## Rozdíly proti současné aplikaci
+## Rozdíly proti původní aplikaci
+
+Toto srovnání se týká původní implementace ve složce studio. [Vlaštovka 1.1](../../zapisnik/README.md) vzniká samostatně podle [D29](rozhodnuti.md#d29).
 
 - [Navigace a obsluha stránek](../../studio/urls.py) dnes zahrnuje dashboard, samostatné seznamy lekcí a financí, export a fakturaci. Cílové cesty jsou v [mapě](mapa.md).
 - [Dnešní modely](../../studio/models.py) obsahují stav a číslo lekce, příznaky fakturace, storno platby i další pole profilu. Před úpravou databáze použít [kontroly převodu](datovy-model.md#převod-ze-současné-databáze).

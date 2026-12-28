@@ -1,0 +1,4 @@
+{% load i18n static ui %}
+{% translate "Nové heslo pro Zápisník lektora nastavíte zde" %}
+{{ protocol }}://{{ domain }}{% url 'password_reset_confirm' uidb64=uid token=token %}
+{% translate "Pokud jste o obnovu nežádali, můžete zprávu ignorovat." %}

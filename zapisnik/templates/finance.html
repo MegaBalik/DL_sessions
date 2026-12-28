@@ -1,0 +1,37 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}<a class="button" href="{% link 'payment_new' student.pk %}">＋ {% translate "Vytvořit novou platbu" %}</a>{% endblock %}
+{% block content %}
+<section class="block">
+  <h2>{% translate "Nezaplacené lekce" %}</h2>
+  {% for l in lessons %}
+    {% include "open_item.html" with charge=l %}
+  {% empty %}<p class="teal">✓ {% translate "Vše zaplaceno" %}</p>{% endfor %}
+</section>
+{% if services %}
+<section class="block">
+  <h2>{% translate "Ostatní služby" %}</h2>
+  {% for s in services %}
+    {% if s.due %}{% include "open_item.html" with charge=s service_item=True %}
+    {% else %}{% include "service_row.html" %}{% endif %}
+  {% endfor %}
+</section>
+{% endif %}
+<section class="block"><h2>{% translate "Historie plateb" %}</h2>
+{% for p in history %}
+  <div class="row history" id="payment-{{ p.pk }}">
+    <a href="{% link 'payment' p.pk %}"><strong>{{ p.date|date:"j. n. Y" }}</strong> · {{ p.amount|money }}
+    {% if p.method or p.notes %}<small>{% if p.method %}{{ p.get_method_display }}{% endif %}{% if p.method and p.notes %} · {% endif %}{{ p.notes }}</small>{% endif %}</a>
+    {% if p.free %}<span>{% include "unassigned.html" %}</span>{% endif %}
+    <details class="menu"><summary aria-label="{% translate "Možnosti platby" %}">•••</summary><div>
+      <a href="{% link 'payment' p.pk %}">{% translate "Upravit" %}</a>
+      <a href="{% link 'payment_delete' p.pk %}">{% translate "Smazat" %}</a>
+    </div></details>
+    {% if p.allocations.all %}
+      <details class="wide"><summary>{% translate "Rozpis platby" %}</summary>
+      {% for a in p.allocations.all %}<p>{{ a.target }}{% if a.lesson.start %} · {{ a.lesson.start|time:"H:i" }}{% endif %} · {{ a.amount|money }}</p>{% endfor %}
+      </details>
+    {% endif %}
+  </div>
+{% empty %}<p>{% translate "Zatím žádné platby." %}</p>{% endfor %}
+</section>
+{% endblock %}

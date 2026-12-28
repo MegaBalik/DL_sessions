@@ -1,0 +1,26 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}{% if not first %}<a class="button" href="{% link 'student_new' %}">＋ {% translate "Nový student" %}</a>{% endif %}{% endblock %}
+{% block content %}
+{% if first %}
+<div class="empty"><img src="{% static 'modra-hello.webp' %}" alt=""><h2>{% translate "Vítejte v Zápisníku lektora!" %}</h2>
+<p>{% translate "Začněte jménem studenta. Ostatní údaje můžete doplnit později." %}</p>
+<a class="button" href="{% link 'student_new' %}">＋ {% translate "Přidat prvního studenta" %}</a></div>
+{% else %}
+<div class="toolbar">
+<div class="filters"><a href="?q={{ query|urlencode }}" {% if not inactive %}aria-current="page"{% endif %}>{% translate "Aktivní" %}</a>
+<a href="?show=inactive&q={{ query|urlencode }}" {% if inactive %}aria-current="page"{% endif %}>{% translate "Neaktivní" %}</a></div>
+<form role="search" class="search">{% if inactive %}<input type="hidden" name="show" value="inactive">{% endif %}
+<input type="search" name="q" maxlength="120" autocomplete="off" value="{{ query }}" placeholder="{% translate "Hledat podle jména" %}" aria-label="{% translate "Hledat podle jména" %}">
+<button class="clear-search" type="button" aria-label="{% translate 'Vymazat hledání' %}" hidden>×</button>
+<button type="submit" aria-label="{% translate "Hledat" %}"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg></button></form></div>
+<div class="roster">
+{% for s in people %}
+<a class="row person" id="student-{{ s.pk }}" data-name="{{ s.name }}" {% if not s.matches %}hidden{% endif %} href="{% link 'card' s.pk %}">
+<strong>{{ s.name }}{% if s.duplicate %}<small>{{ s.email|default:s.phone|default:s.pk }}</small>{% endif %}</strong><span>{{ s.level|default:"—" }}</span><span class="last">{% if s.last %}{% translate "Poslední lekce" %} · {{ s.last|date:"j. n. Y" }}{% else %}{% translate "Zatím bez lekcí" %}{% endif %}</span><b class="arrow">→</b></a>
+{% endfor %}
+<div class="empty" id="empty-roster" role="status" {% if has_matches %}hidden{% endif %}>
+<img src="{% static 'modra-empty.webp' %}" alt="">
+{% if people %}<h2>{% translate "Žádné jméno neodpovídá hledání." %}</h2><a href="?{% if inactive %}show=inactive{% endif %}">{% translate "Zrušit hledání" %}</a>
+{% elif inactive %}{% translate "Nemáte žádné neaktivní studenty." %}{% else %}{% translate "Nemáte žádné aktivní studenty." %} <a href="?show=inactive">{% translate "Zobrazit neaktivní" %}</a>{% endif %}</div>
+</div>
+{% endif %}{% endblock %}

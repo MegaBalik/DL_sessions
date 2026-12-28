@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}<a class="button" href="{% link 'lesson_new' student.pk %}">＋ {% translate "Zapsat lekci" %}</a>{% endblock %}
+{% block content %}
+{% for l in lessons %}
+<article class="lesson" id="{{ l.key }}">
+<aside><span {% if forloop.first %}class="highlight"{% endif %}>{{ l.date|date:"j. F Y" }}</span>
+<small>{% translate "Lekce" %} {{ l.number }}{% if l.start %} · {{ l.start|time:"H:i" }}{% endif %} · {{ l.duration }} min</small>
+<div class="meta">{{ l.price|money }} {% if not l.price %}{% translate "Zdarma" %}{% elif not l.due %}<a class="teal" href="{% link 'lesson_pay' l.pk via='card' %}">✓ {% translate "Zaplaceno" %}</a>
+{% else %}<a href="{% link 'lesson_pay' l.pk via='card' %}">＋ {% translate "Vytvořit novou platbu" %}</a>{% endif %}</div></aside>
+<div class="notes">
+<details class="menu"><summary aria-label="{% translate "Možnosti lekce" %}">•••</summary><div>
+<a href="{% link 'lesson_edit' l.pk %}">{% translate "Upravit" %}</a><a href="{% link 'lesson_delete' l.pk %}">{% translate "Smazat" %}</a></div></details>
+{% if l.content %}<h2>{% translate "Probírali jsme" %}</h2><p>{{ l.content|linebreaksbr }}</p>{% elif not l.homework and not l.next_time %}<a href="{% link 'lesson_edit' l.pk %}">{% translate "Doplnit zápis" %}</a>{% endif %}
+{% if l.homework or l.next_time %}<dl>{% if l.homework %}<dt>{% translate "Domácí úkol" %}</dt><dd>{{ l.homework|linebreaksbr }}</dd>{% endif %}
+{% if l.next_time %}<dt class="teal">{% translate "Příště" %}</dt><dd>{{ l.next_time|linebreaksbr }}</dd>{% endif %}</dl>{% endif %}
+</div></article>
+{% empty %}<div class="empty"><img src="{% static 'modra-work.webp' %}" alt=""><h2>{% translate "Zatím tu není žádná lekce" %}</h2>
+<p>{% translate "Po první lekci tu najdete zápis, domácí úkol i plán na příště." %}</p></div>
+{% endfor %}{% endblock %}

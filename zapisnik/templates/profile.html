@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}
+<section class="block"><div class="line"><h2>{% translate "Osobní údaje" %}</h2><a href="{% link 'student_edit' student.pk 'personal' %}">{% translate "Upravit" %}</a></div>
+<dl><dt>{% translate "Jméno" %}</dt><dd>{{ student.name }}</dd><dt>{% translate "E-mail" %}</dt><dd>{{ student.email|default:"—" }}</dd>
+<dt>{% translate "Telefon" %}</dt><dd>{{ student.phone|default:"—" }}</dd><dt>{% translate "Stav" %}</dt><dd>{% if student.active %}{% translate "Aktivní" %}{% else %}{% translate "Neaktivní" %}{% endif %}</dd></dl></section>
+<section class="block"><div class="line"><h2>{% translate "Nastavení výuky" %}</h2><a href="{% link 'student_edit' student.pk 'teaching' %}">{% translate "Upravit" %}</a></div>
+<dl><dt>{% translate "Úroveň" %}</dt><dd>{{ student.level|default:"—" }}</dd><dt>{% translate "Cena lekce" %}</dt><dd>{{ student.default_price|money }}</dd>
+<dt>{% translate "Délka lekce" %}</dt><dd>{{ student.default_duration }} min</dd></dl></section>
+<section class="block"><div class="line"><h2>{% translate "Pedagogický profil" %}</h2><a href="{% link 'student_edit' student.pk 'goals' %}">{% translate "Upravit" %}</a></div>
+<dl><dt>{% translate "Cíle a očekávání" %}</dt><dd>{{ student.goal|default:"—"|linebreaksbr }}</dd><dt>{% translate "Poznámky" %}</dt><dd>{{ student.notes|default:"—"|linebreaksbr }}</dd></dl></section>
+{% endblock %}

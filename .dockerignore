@@ -8,3 +8,10 @@ __pycache__
 docs/source
 tmp
 *.log
+
+Podklady
+zapisnik
+.env.*
+*.sqlite3*
+*.pem
+*.key

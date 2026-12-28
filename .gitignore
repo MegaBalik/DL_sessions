@@ -11,3 +11,15 @@ coverage.xml
 *.log
 node_modules/
 tmp/
+
+# Soukromé pracovní podklady a vývojové soubory
+/Podklady/*
+!/Podklady/Barvy-a-pismo.md
+!/Podklady/Vlastovka.html
+!/Podklady/README.md
+.ruff_cache/
+.env.*
+!.env.example
+*.sqlite3*
+*.pem
+*.key

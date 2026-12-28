@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}<a class="button" href="{% link 'service_edit' item.pk %}">{% translate "Upravit službu" %}</a>{% endblock %}
+{% block content %}<section class="block"><h2>{{ item.date|date:"j. F Y" }}</h2>
+<dl><dt>{% translate "Zákazník" %}</dt><dd>{% if item.student %}<a href="{% if request.GET.origin or request.GET.via %}{% link 'finance' item.student_id via=None detail=None %}{% else %}{% link 'finance' item.student_id origin='services' %}{% endif %}">{{ item.student }} →</a>{% else %}{{ item.customer|default:"—" }}{% endif %}</dd>
+<dt>{% translate "Popis" %}</dt><dd>{{ item.description|default:"—"|linebreaksbr }}</dd><dt>{% translate "Cena" %}</dt><dd>{{ item.price|money }}</dd>
+<dt>{% translate "Stav" %}</dt><dd>{% if not item.price %}{% translate "Zdarma" %}{% elif item.due %}{% translate "Nezaplaceno" %}{% else %}✓ {% translate "Zaplaceno" %}{% endif %}</dd></dl>
+{% if item.due %}<a class="button" href="{% link 'service_pay' item.pk %}">＋ {% translate "Vytvořit novou platbu" %}</a>{% endif %}</section>
+{% if allocations %}<section class="block"><h2>{% translate "Úhrady" %}</h2>{% for a in allocations %}<a class="row" href="{% link 'payment' a.payment_id detail=item.pk %}">{{ a.payment.date|date:"j. n. Y" }} · {{ a.amount|money }}<b>{% translate "Upravit platbu" %} →</b></a>{% endfor %}</section>{% endif %}
+<a class="danger" href="{% link 'service_delete' item.pk %}">{% translate "Smazat službu" %}</a>{% endblock %}

@@ -1,0 +1,61 @@
+{% load i18n static ui %}
+<!doctype html>
+{% get_current_language as lang %}
+<html lang="{{ lang }}"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% if title and not signin %}{{ title }} · {% endif %}{% translate "Zápisník lektora" %}</title>
+<meta name="theme-color" content="#ac1480">
+<link rel="manifest" href="{% url 'manifest' %}">
+<link rel="icon" href="{% static 'app-icon.svg' %}"><link rel="apple-touch-icon" href="{% static 'logo.png' %}">
+<link rel="stylesheet" href="{% static 'fonts/fonts.css' %}">
+<link rel="stylesheet" href="{% static 'style.css' %}">
+<script defer src="{% url 'jsi18n' %}"></script><script defer src="{% static 'book.js' %}"></script>
+</head>
+<body data-user="{{ user.scope }}" data-clear="{{ clear_scope }}" data-saved="{{ saved }}">
+{% if user.is_authenticated %}
+<header class="wrap">
+<a href="{% url 'students' %}" class="logo"><img src="{% static 'digitalni-lektori.svg' %}" alt="Digitální lektoři"></a>
+<button type="button" class="nav-toggle" aria-label="{% translate 'Hlavní nabídka' %}" aria-expanded="false" aria-controls="main-nav">
+<svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+<path d="M3 5h18M3 12h18M3 19h18"/><path d="M5 5l14 14M19 5L5 19"/>
+</svg></button>
+<nav id="main-nav" aria-label="{% translate 'Hlavní nabídka' %}">
+<a {% if area == 'students' %}aria-current="page"{% endif %} href="{% url 'students' %}">{% translate "Studenti" %}</a>
+<a {% if area == 'services' %}aria-current="page"{% endif %} href="{% url 'services' %}">{% translate "Služby" %}</a>
+<a {% if area == 'reports' %}aria-current="page"{% endif %} href="{% url 'reports' %}">{% translate "Přehledy" %}</a>
+</nav>
+<a href="{% url 'account' %}" aria-label="{% translate "Můj účet" %}" title="{% translate "Můj účet" %}" class="avatar">
+{% if user.photo %}<img src="{% url 'photo' %}" alt="">{% else %}<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0 1 16 0"/></svg>{% endif %}</a>
+</header>
+{% if area %}
+<div class="hero"><section class="wrap">
+<div class="hero-text">
+{% if parent %}<a class="back" href="{{ parent.0 }}">← {{ parent.1 }}</a>
+{% elif back %}<a class="back" href="{{ back }}">← {% translate "Zpět" %}{% if subtitle %} · {{ subtitle }}{% endif %}</a>
+{% else %}<span class="back">{% translate "Zápisník lektora" %}</span>{% endif %}
+<div class="name"><h1>{{ title }}</h1>{% if student.level %}<span class="level">{{ student.level }}</span>{% endif %}</div>
+{% if student %}
+<div class="tabs">
+<a {% if tab == 'card' %}aria-current="page"{% endif %} href="{% link 'card' student.pk %}">{% translate "Karta" %}</a>
+<a {% if tab == 'finance' %}aria-current="page"{% endif %} href="{% link 'finance' student.pk %}">{% translate "Finance" %}</a>
+<a {% if tab == 'profile' %}aria-current="page"{% endif %} href="{% link 'profile' student.pk %}">{% translate "Profil" %}</a>
+</div>
+{% elif area == 'reports' %}
+<div class="tabs">
+<a {% if mode == 'month' %}aria-current="page"{% endif %} href="{% url 'reports' %}">{% translate "Měsíc" %}</a>
+<a {% if mode == 'year' %}aria-current="page"{% endif %} href="{% url 'year' %}{% if current %}?m={{ current|date:'Y-m' }}{% endif %}">{% translate "Rok" %}</a>
+<a {% if mode == 'due' %}aria-current="page"{% endif %} href="{% url 'due' %}">{% translate "Nezaplaceno" %}</a>
+</div>
+{% endif %}
+</div>
+<img class="drawing" src="{% static 'bila-'|add:art|add:'.webp' %}" alt="">
+<div class="primary">{% block action %}{% endblock %}</div>
+</section></div>
+{% endif %}
+{% endif %}
+<main class="wrap">
+<div role="status" id="offline" class="notice" hidden>{% translate "Jste offline. Po připojení změny znovu uložte." %}</div>
+{% for message in messages %}<p role="status" class="notice {{ message.tags }}">{{ message }}</p>{% endfor %}
+{% block content %}{% endblock %}
+</main>
+</body></html>

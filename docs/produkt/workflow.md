@@ -2,7 +2,7 @@
 
 [Specifikace](README.md) · [Rozhodnutí](rozhodnuti.md#d10) · [Otevřené otázky](otazky.md)
 
-Z 20 situací je 19 popsaných. W26 čeká na podklady k importu. [Mapa obrazovek](mapa.md) ukazuje vstupy a návaznosti. Uzavřené workflow označuje dohodnutý základ scénáře. [Otevřené otázky](otazky.md) jsou uvedené zvlášť. [W24 · Export dat](otazky.md#k-pozdějšímu-řešení) je odložený. Počet kroků měříme od konkrétního výchozího místa, aby šlo návrh později ověřit.
+Po [D30](rozhodnuti.md#d30) je 18 aktivních scénářů popsaných. W26 čeká na podklady k importu. [Mapa obrazovek](mapa.md) ukazuje vstupy a návaznosti. Uzavřené workflow označuje dohodnutý základ scénáře. [Otevřené otázky](otazky.md) jsou uvedené zvlášť. [W24 · Export dat](otazky.md#k-pozdějšímu-řešení) je odložený. Počet kroků měříme od konkrétního výchozího místa, aby šlo návrh později ověřit.
 
 ## Společná osnova
 
@@ -26,7 +26,7 @@ Z 20 situací je 19 popsaných. W26 čeká na podklady k importu. [Mapa obrazove
 | [W10](#w10) | Procházím historii na Kartě studenta. Uzavřeno. |
 | [W11](#w11) | Student zaplatil konkrétní lekci. Uzavřeno podle [D14](rozhodnuti.md#d14). |
 | [W12](#w12) | Ve Financích zapisuji platbu za více lekcí nebo platbu předem (původní W13). Uzavřeno podle [D15](rozhodnuti.md#d15) a [D16](rozhodnuti.md#d16). |
-| [W14](#w14) | Částečnou úhradu řeším ve Financích. Uzavřeno podle [D17](rozhodnuti.md#d17). |
+| [W14](#w14) | Vyřazeno podle [D30](rozhodnuti.md#d30). |
 | [W15](#w15) | Kontroluji nezaplacené lekce a historii plateb studenta. Uzavřeno podle [D18](rozhodnuti.md#d18). |
 | [W16](#w16) | Opravuji nebo mažu chybnou platbu. Uzavřeno podle [D19](rozhodnuti.md#d19). |
 | [W17](#w17) | Zapisuji ostatní službu včetně storno poplatku (původní W18). Uzavřeno podle [D20](rozhodnuti.md#d20). |
@@ -139,85 +139,23 @@ Použije se stávající návrh Karty bez vyhledávacího pole a filtrů.
 
 ## W11
 
-**Úhrada jedné lekce · uzavřeno podle [D14](rozhodnuti.md#d14).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Lektor zapisuje lekci (W07) nebo na Kartě vidí uloženou neuhrazenou lekci. |
-| Cíl | Uhradit jednu lekci z nové platby nebo z kreditu. |
-| Minimální počet kroků | Při zápisu zapnout **Zaplaceno** a uložit. U uložené lekce bez volného kreditu stačí jeden až dva kliky. Při volném kreditu navíc vybrat zdroj úhrady. |
-| Potřebné informace | Student, datum a cena lekce. Při volném kreditu nabídnout platby s dostatečným zůstatkem včetně data a dostupné částky i možnost **Nová platba**. Pro použití nižšího zůstatku přejít do Financí podle [W14](#w14). |
-| Výsledek | Při novém příjmu vznikne platba a její přiřazení. U dnešní lekce se použije dnešní datum. U staršího zápisu lze předvyplněné dnešní datum příjmu změnit. U existující platby vznikne pouze přiřazení. Opakované odeslání nevytvoří duplicitu. |
-
-Kliknutím na stav **Zaplaceno** lektor přejde na konkrétní platbu ve Financích. Pokud lekci pokrývá více plateb, uvidí všechny platby k dané lekci. Výběr více lekcí patří výhradně do Financí (W12).
-
-**Kontrolní příklad.** Při zápisu dnešní lekce za 600 Kč se zapnutým přepínačem vzrostou hodnota výuky i přijaté peníze o 600 Kč. Při pozdějším zaplacení uložené lekce vzrostou jen přijaté peníze. Čerpání zálohy nezakládá novou přijatou platbu. Dílčí úhradu řeší W14.
+**Vytvořit novou platbu za lekci.** Volba Zaplaceno při zápisu lekce nabídne novou platbu nebo některou z plateb téhož studenta, z níž lze přiřadit celou cenu. Bez vhodné platby vznikne při potvrzení nová. U dřívější lekce lze upravit datum přijetí. Výběr existující platby zachová její datum a výši. Ve Financích se nabídka otevře přímo pod řádkem. Po rozbalení jiné položky se předchozí sbalí.
 
 ## W12
 
-**Jedna platba za více lekcí nebo platba předem · uzavřeno podle [D15](rozhodnuti.md#d15) a [D16](rozhodnuti.md#d16).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Ve Financích studenta lektor zapisuje novou platbu nebo otevírá platbu s volným zůstatkem. |
-| Cíl | Jednou platbou pokrýt vybrané lekce. |
-| Minimální počet kroků | Zvolit **Přidat platbu**, zadat částku, vybrat lekce a uložit. U existující platby stačí otevřít platbu, vybrat lekce a potvrdit. |
-| Potřebné informace | Datum přijetí (výchozí dnes), částka, nepovinná poznámka a nepovinný rozbalovací seznam **Způsob úhrady**. U každé lekce datum a zbývající částka. |
-| Výsledek | Každá vybraná lekce má přiřazení ke stejné platbě. Nevyužitý zůstatek zůstává jako kredit. Přiřazení již uložené platby nezvýší příjmy. |
-
-Ve výběru lze vedle lekcí pokrýt stejnou platbou i služby tohoto studenta (W19). Lekce se zbývajícím dluhem se zobrazí od nejstarší. Žádná není předem vybraná. Lektor může použít **Vybrat vše**. Průběžně vidí součet výběru a dostupný zůstatek. Nelze potvrdit přiřazení vyšší než dostupná částka. Dílčí úhrady řeší W14.
-
-**Kontrolní příklad.** U platby 2 000 Kč lektor vybere tři lekce po 600 Kč. Přiřadí se 1 800 Kč a zbude kredit 200 Kč.
-
-### Varianta W12 · Platba předem (dříve W13)
-
-Ve Financích studenta lektor zvolí **Přidat platbu**, zadá částku a uloží ji bez výběru lekcí. Celá částka se započítá do přijatých peněz a je dostupná jako kredit. Při zápisu nové lekce (W07) se vedle přepínače **Zaplaceno** nezobrazuje výše kreditu. Teprve po zapnutí přepínače se nabídnou platby s volným zůstatkem podle W11.
-
-**Kontrolní příklad.** Po přijetí zálohy 2 000 Kč je k dispozici 2 000 Kč. Po použití 600 Kč na lekci zbývá kredit 1 400 Kč. Přijaté peníze zůstávají 2 000 Kč.
+**Rozpis platby.** Horní tlačítko Vytvořit novou platbu otevře prázdný formulář. U konkrétní položky se její cena a výběr předvyplní. Lektor může zaškrtnout více lekcí a služeb téhož studenta, případně Vybrat vše. Jednotlivé ceny jsou pevné. Překročení částky blokuje uložení. Platba může zůstat bez rozpisu nebo mít část dosud nepřiřazenou.
 
 ## W14
 
-**Částečná úhrada · uzavřeno podle [D17](rozhodnuti.md#d17).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Platba nebo zbývající kredit pokryje jen část ceny lekce. |
-| Cíl | Zaznamenat skutečně uhrazenou část a zachovat přehled o nedoplatku. |
-| Minimální počet kroků | Ve Financích vybrat platbu a lekci, zkontrolovat částku a potvrdit. Při přechodu z Karty je uložená lekce již vybraná. U rozepsané lekce zvolit **Uložit lekci a přejít do Financí**. Po zrušení volby zůstává formulář rozepsaný. |
-| Potřebné informace | Dostupná částka platby, zbývající cena lekce a nedoplatek po přiřazení. |
-| Výsledek | K lekci se přiřadí jen potvrzená částka. Zbytek lze později doplatit ve Financích. |
-
-**Kontrolní příklad.** U lekce za 600 Kč s kreditem 400 Kč se po přechodu z Karty do Financí částky nezmění. Po potvrzení úhrady 400 Kč zbývá doplatit 200 Kč. Nový příjem nevznikne a lekce se jako zaplacená označí až po doplacení.
+Vyřazeno podle [D30](rozhodnuti.md#d30). Dvě platby po 400 a 200 Kč se nespojí na lekci za 600 Kč.
 
 ## W15
 
-**Kontrola financí studenta · uzavřeno podle [D18](rozhodnuti.md#d18).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Lektor má otevřenou Kartu nebo Profil studenta. |
-| Cíl | Zjistit, které lekce zbývá uhradit a které platby lze ještě využít. |
-| Minimální počet kroků | Jedním kliknutím otevřít **Finance**. Pro detail přiřazení kliknout na konkrétní platbu. |
-| Potřebné informace | Nezaplacené lekce a Historie plateb. Jen u studentů se službami se mezi ně vloží sekce Ostatní služby. Částky se zobrazují u konkrétních záznamů bez souhrnných panelů. |
-| Výsledek | Lektor vidí nedoplatky u lekcí a nepřiřazené částky u plateb. Prohlížení nic nemění. |
-
-**Kontrolní příklad.** Student má uhrazené všechny lekce a dluží za překlad. „Vše zaplaceno“ platí jen v sekci Nezaplacené lekce. Pod ní je vidět překlad s nedoplatkem. U plně přiřazené platby je ve sloupci Nepřiřazeno pomlčka. Po kliknutí se zobrazí jednotlivá přiřazení.
+**Finance studenta.** Nezaplacené lekce, případně Ostatní služby a Historie plateb. Každá položka má cenu jen jednou. U platby bez rozpisu se ukáže Nepřiřazeno, u neúplného rozpisu Zbývá přiřadit. Plně využitá platba nemá vpravo žádný popisek. Neuvedený způsob úhrady se vynechá.
 
 ## W16
 
-**Oprava nebo smazání platby · uzavřeno podle [D19](rozhodnuti.md#d19).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Lektor v historii plateb objeví chybný údaj, nesprávné přiřazení nebo omylem zadanou platbu. |
-| Cíl | Opravit údaje a přiřazení v jednom kroku nebo platbu úplně odstranit. |
-| Minimální počet kroků | Ve Financích u platby zvolit **⋯ → Upravit**, opravit a uložit. Pro odstranění zvolit **⋯ → Smazat** a potvrdit. |
-| Potřebné informace | Datum, částka, způsob úhrady, poznámka a jednotlivá přiřazení včetně částek. Před smazáním zobrazit dopad na úhrady. |
-| Výsledek | Po úpravě se přepočítají dotčená období, kredit a nedoplatky. Po smazání zmizí platba i její přiřazení. Lekce, služby a úhrady z jiných plateb zůstanou zachované. |
-
-Částku i přiřazení lze změnit ve stejném formuláři. Při uložení nesmí součet výsledných přiřazení překročit opravenou částku. Pouhé odebrání přiřazení uvolní kredit a zachová přijatou platbu.
-
-**Kontrolní příklad.** Lekci za 600 Kč pokrývají dvě platby po 400 a 200 Kč. Po potvrzeném smazání první platby zůstane uhrazeno 200 Kč a zbývá doplatit 400 Kč. Zrušení potvrzovacího dialogu nic nezmění.
+**Oprava platby.** Lektor může změnit částku, datum, způsob úhrady, poznámku i výběr položek. Odškrtnutí položky zachová příjem. Před trvalým smazáním platby uvidí, které položky budou opět nezaplacené.
 
 ## W17
 
@@ -239,21 +177,7 @@ Jediné pole **Zákazník** při psaní nabízí studenty daného lektora. Vazba
 
 ## W19
 
-**Úhrada ostatní služby · uzavřeno podle [D21](rozhodnuti.md#d21).**
-
-| Bod | Běžný případ |
-| --- | --- |
-| Situace | Lektor při zápisu služby nebo později zaznamenává její úhradu. |
-| Cíl | Propojit službu s přijatou platbou. |
-| Minimální počet kroků | U služby bez studenta stačí zvolit **Zaplaceno**. U studenta se při dostupném kreditu navíc vybere zdroj úhrady. |
-| Potřebné informace | Cena služby, vazba na studenta a případný dostupný kredit tohoto studenta. |
-| Výsledek | Služba je uhrazená. Příjem vzroste jen při vytvoření nové platby. |
-
-**Služba studenta.** Stejně jako u lekce lze použít kredit nebo novou platbu. Ve Financích studenta lze jednou platbou pokrýt služby i lekce a řešit dílčí úhrady.
-
-**Služba bez studenta.** Detail je dostupný ze Služeb a z přehledu Nezaplaceno. Údaje platby lze opravit nebo celou úhradu po potvrzení smazat bez vzniku kreditu. Lektor vidí pouze **Zaplaceno / Nezaplaceno**. Volba Zaplaceno vytvoří platbu v celé výši ceny a přiřadí ji této službě. Popis platby převezme jméno zákazníka. Pokud chybí, použije se kategorie a datum služby. Rozhraní nenabízí kredit, zálohy, částečné ani hromadné úhrady.
-
-**Kontrolní příklad.** U překladu za 900 Kč bez uvedeného zákazníka z 18. 12. 2026 vznikne po označení Zaplaceno jedna platba 900 Kč s popisem „Překlad – 18. 12. 2026“. Opakované odeslání tutéž platbu nezdvojí.
+**Platba za službu.** U studenta platí stejná pravidla jako ve W11 a W12. Služba bez studenta má jednu samostatnou platbu na celou cenu. Pokud chybí zákazník, popis vychází z kategorie a data. Údaje platby lze opravit a platbu lze po potvrzení smazat.
 
 ## Přehledy
 
@@ -263,10 +187,10 @@ Jediné pole **Zákazník** při psaní nabízí studenty daného lektora. Vazba
 | --- | --- | --- | --- | --- |
 | W20 · Hodnotím měsíc | Zjistit rozsah a hodnotu práce | Přehledy | Počet lekcí, čas, výdělek z výuky a služeb | Vidím měsíční součet. Podle potřeby rozbalím rozpis podle studentů. |
 | W21 · Kontroluji příjmy | Zjistit skutečně přijaté peníze | Přehledy | Platby podle data přijetí včetně záloh | Vidím příjmy odděleně od výdělku za stejný měsíc. |
-| W22 · Kontroluji nedoplatky | Dohledat neuhrazené položky | Přehledy → Nezaplaceno | Zůstatky lekcí a služeb ze všech období, upozornění na volný kredit | Mohu přejít do Financí konkrétního studenta. |
+| W22 · Kontroluji nedoplatky | Dohledat neuhrazené položky | Přehledy → Nezaplaceno | Nezaplacené položky ze všech období a samostatný seznam plateb k přiřazení | Mohu přejít do Financí konkrétního studenta. |
 | W23 · Porovnávám měsíce | Posoudit průběh roku | Přehledy → Rok | Tabulka za 12 měsíců a graf měsíčních výdělků | Vyberu měsíc a otevřu jeho detail. |
 
-**Kontrolní příklad.** Prosincová záloha 1 000 Kč na lednovou výuku patří do prosincových příjmů. Dvě lednové lekce po 600 Kč přidají 1 200 Kč do lednového výdělku i grafu. Po přiřazení celé zálohy zůstane v Nezaplaceno 200 Kč bez ohledu na zvolený rok.
+**Kontrolní příklad.** Platba 1 000 Kč přijatá v prosinci pokryje jednu ze dvou lednových lekcí po 600 Kč. V prosinci je příjem 1 000 Kč, v lednu výdělek 1 200 Kč. Nezaplacená je druhá lekce za 600 Kč. Z prosincové platby lze ještě přiřadit 400 Kč.
 
 ## W25
 

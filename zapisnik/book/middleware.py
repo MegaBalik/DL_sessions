@@ -1,0 +1,16 @@
+def draft_cleanup(request):
+    return {"clear_scope": request.session.pop("clear_scope", "")}
+
+
+class PrivateResponseMiddleware:
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        response = self.get_response(request)
+        if getattr(request, "user", None) and request.user.is_authenticated:
+            response["Cache-Control"] = "private, no-store"
+            response["Vary"] = ", ".join(filter(None, [response.get("Vary"), "Cookie"]))
+        response["Referrer-Policy"] = "same-origin"
+        response["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+        return response

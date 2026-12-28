@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}<div class="empty"><img src="{% static 'modra-empty.webp' %}" alt=""><h2>{{ error|default:_("Stránku se nepodařilo otevřít.") }}</h2><a href="/">← {% translate "Zpět na začátek" %}</a></div>{% endblock %}

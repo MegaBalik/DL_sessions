@@ -4,6 +4,8 @@
 
 ## Produkt
 
+Podle [D29](rozhodnuti.md#d29) jsou Q02 a Q10 odloženy. K Q09 je rozhodnuta čeština a příprava na překlady. Zbývá zjistit poptávku po konkrétním překladu.
+
 | ID | Otázka | Další krok |
 | --- | --- | --- |
 | Q01 | Jak ověříme, že se zápisník používá snáz? | Cílem je zjednodušit práci z karty studenta. Při zkoušce prototypu ověřit W05 jedním kliknutím ze seznamu, W07 dvěma kliknutími z Karty a W11 bez kreditu nejvýše dvěma kliknutími. Porovnat i chyby a potřebu nápovědy. |

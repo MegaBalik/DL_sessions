@@ -2,7 +2,19 @@
 
 [Specifikace](README.md) · [Rozhodnutí](rozhodnuti.md) · [Otázky](otazky.md)
 
-## Nevydáno
+## v1.0.0-rc.1 · 18. 12. 2026
+
+### Mobilní navigace
+
+[D31](rozhodnuti.md#d31) přesouvá Studenty, Služby a Přehledy na telefonu do rozbalovací nabídky. Nadpis a záložky studenta tím získaly více místa.
+
+### 18. 12. 2026 · Celé úhrady a orientace v aplikaci
+
+[D30](rozhodnuti.md#d30) zavádí ruční rozpis plateb po celých položkách, rozbalení možností pod lekcí či službou, živé hledání a kontextové odkazy zpět. Tlačítko pro nový záznam má v celé aplikaci název **Vytvořit novou platbu**.
+
+### 18. 12. 2026 · Zápisník lektora ve Vlaštovce 1.1
+
+Podle [D29](rozhodnuti.md#d29) je připravena samostatná [aplikace](../../zapisnik/README.md) pro počítač a mobil. Lektor začíná seznamem studentů, zapisuje lekce na kartě a přiřazuje platby ve Financích. Přehledy oddělují výdělek, příjem a nedoplatky. Účet používá ověřený e-mail. Starší aplikace ani její databáze se nepřeváděly. Verze je nasazená na [testovacím serveru](https://sessions.rb-now.cz/). Odesílání e-mailů zatím není nakonfigurované.
 
 ### 18. 12. 2026 · uzavřena Q16
 

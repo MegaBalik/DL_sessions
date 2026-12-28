@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}<a class="button" href="{% url 'service_new' %}">＋ {% translate "Přidat službu" %}</a>{% endblock %}
+{% block content %}<section class="block">{% for s in items %}{% include "service_row.html" %}{% empty %}<div class="empty"><img src="{% static 'modra-services.webp' %}" alt=""><h2>{% translate "Zatím žádné služby" %}</h2><p>{% translate "Sem patří překlady, korektury i storno poplatky." %}</p></div>{% endfor %}</section>{% endblock %}

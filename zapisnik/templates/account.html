@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block action %}<form action="{% url 'logout' %}" method="post" data-logout>{% csrf_token %}<button class="button">{% translate "Odhlásit se" %}</button></form>{% endblock %}
+{% block content %}
+<section class="block"><div class="line"><h2>{{ user.email }}</h2><a href="{% url 'password_change' %}">{% translate "Změnit heslo" %}</a></div>
+<p>{% translate "Výchozí cenu a délku převezmou jen noví studenti." %}</p>
+<form class="editor" enctype="multipart/form-data" method="post">{% csrf_token %}
+{% include "fields.html" %}<button class="button">{% translate "Uložit" %}</button></form></section>
+<section class="block" id="categories"><div class="line"><h2>{% translate "Kategorie služeb" %}</h2><a href="{% url 'category' %}">＋ {% translate "Přidat kategorii" %}</a></div>
+{% for cat in categories %}<a class="row" href="{% url 'rename' cat.pk %}">{{ cat.name }}<b>{% translate "Přejmenovat" %}</b></a>{% endfor %}</section>
+<a href="{% url 'close' %}" class="danger">{% translate "Zrušit účet" %}</a>{% endblock %}

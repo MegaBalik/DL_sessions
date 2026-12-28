@@ -1,0 +1,21 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}
+{% with route=request.resolver_match.url_name %}
+<div class="auth {% if user.is_authenticated %}logged{% endif %}">
+{% if not user.is_authenticated %}<div class="cover"><img class="brand" src="{% static 'digitalni-lektori.svg' %}" alt="Digitální lektoři">
+<div><h1>{% translate "Zápisník lektora" %}</h1><img class="sketch" src="{% static 'bila-work.webp' %}" alt=""></div></div>{% endif %}
+<section>
+<h2>{% if signin %}{% translate "Přihlásit se" %}{% else %}{{ title }}{% endif %}</h2>
+{% if form or code %}<form method="post">{% csrf_token %}
+{% if code %}<label for="code">{% translate "Zadejte kód z e-mailu. Platí 10 minut." %}</label><input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" required>
+{% else %}{% include "fields.html" %}{% endif %}
+<button class="button">{% if signin %}{% translate "Přihlásit se" %}{% elif signup %}{% translate "Vytvořit účet" %}{% elif code %}{% translate "Ověřit e-mail" %}{% elif route == 'password_reset' %}{% translate "Poslat odkaz" %}{% else %}{% translate "Uložit heslo" %}{% endif %}</button>
+</form>
+{% elif route == 'password_reset_done' %}<p>{% translate "Pokud účet existuje, poslali jsme odkaz na váš e-mail." %}</p>
+{% elif route == 'password_reset_confirm' %}<a href="{% url 'password_reset' %}">{% translate "Vyžádat nový odkaz" %}</a>
+{% endif %}
+{% if signin %}<a href="{% url 'password_reset' %}">{% translate "Zapomenuté heslo" %}</a><p>{% translate "Ještě nemáte účet?" %} <a href="{% url 'signup' %}">{% translate "Registrace" %}</a></p>
+{% elif user.is_authenticated %}<a href="{% url 'account' %}">← {% translate "Můj účet" %}</a>
+{% else %}<a href="{% url 'login' %}">← {% translate "Přihlásit se" %}</a>{% endif %}
+</section></div>{% endwith %}
+{% endblock %}

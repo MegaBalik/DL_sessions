@@ -1,0 +1,6 @@
+{% load i18n static ui %}
+<a class="row service-row" id="{{ s.key }}" href="{% if mode == 'due' %}{% link 'service' s.pk origin='due' %}{% elif tab == 'finance' %}{% link 'service' s.pk via='finance' %}{% else %}{% url 'service' s.pk %}{% endif %}">
+  <strong>{{ s.category }}<small>{{ s.date|date:"j. n. Y" }}</small></strong>
+  <span>{% if tab != 'finance' %}{{ s.student|default:s.customer }}{% endif %}{% if s.description %}<small>{{ s.description|truncatechars:65 }}</small>{% endif %}</span>
+  <b>{% if s.due %}{{ s.price|money }}{% elif s.price %}<span class="teal">✓ {{ s.price|money }}</span>{% else %}{% translate "Zdarma" %}{% endif %} →</b>
+</a>

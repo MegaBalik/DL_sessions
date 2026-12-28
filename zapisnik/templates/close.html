@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}<form method="post" class="editor">{% csrf_token %}
+<h2>{% translate "Tento krok je nevratný" %}</h2><p>{% translate "Smažou se všechny vaše záznamy, přiřazení plateb, kategorie, nastavení i fotografie. Budete odhlášeni ze všech zařízení." %}</p>
+<dl>{% for label,n in counts %}<dt>{{ label }}</dt><dd>{{ n }}</dd>{% endfor %}</dl>
+{% if info.confirmed %}
+<input type="hidden" name="confirmation" value="{{ info.confirmed }}">
+<button class="button danger" name="step" value="delete" data-close>{% translate "Nenávratně smazat účet a všechna data" %}</button>
+{% elif info.code %}
+<label for="code">{% translate "Kód z e-mailu (platí 10 minut)" %}</label><input id="code" autocomplete="one-time-code" name="code" required inputmode="numeric">
+<button class="button" name="step" value="code">{% translate "Ověřit kód" %}</button>
+{% else %}
+<label for="password">{% translate "Aktuální heslo" %}</label><input id="password" type="password" name="password" autocomplete="current-password" required>
+<button class="button" name="step" value="password">{% translate "Odeslat ověřovací kód" %}</button>
+{% endif %}
+<button name="step" value="cancel" formnovalidate>{% translate "Zachovat účet" %}</button></form>{% endblock %}

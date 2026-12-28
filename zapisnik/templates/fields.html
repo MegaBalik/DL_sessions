@@ -1,0 +1,18 @@
+{% load i18n static ui %}
+{% for hidden in form.hidden_fields %}{{ hidden }}{{ hidden.errors }}{% endfor %}
+{{ form.non_field_errors }}
+<div class="fields{% if form.start %} lesson-fields{% endif %}">
+{% for field in form.visible_fields %}
+<div class="field {% if field.field.widget.input_type == 'password' or field.field.widget.input_type == 'email' and not area or field.field.widget.attrs.rows or field.name == 'name' or field.name == 'customer' or field.name == 'picture' %}wide{% endif %}">
+{% if field.name == "new_category" %}<details {% if field.value or field.errors %}open{% endif %}><summary>＋ {% translate "Vlastní kategorie" %}</summary>{% endif %}
+{% if field.field.widget.input_type == "checkbox" %}<label class="check">{{ field }} {{ field.label }}</label>
+{% else %}{{ field.label_tag }}{{ field }}
+{% if field.name == 'customer' %}<div id="suggest" hidden>{% for s in people %}<button type="button" data-id="{{ s.pk }}" data-name="{{ s.name }}">{{ s.name }} · {{ s.email|default:s.level|default:s.pk }}</button>{% endfor %}</div>
+<small id="linked">{% translate "Vyberte studenta z nabídky, nebo napište zákazníka bez propojení." %}</small>{% endif %}
+{% if field.name == 'new_category' %}<small>{% translate "Vyplňte jen pro vytvoření nové kategorie." %}</small>{% endif %}
+{% if field.name == 'picture' %}<small>{% translate "Do 5 MB a 18 megapixelů." %}</small>{% endif %}
+{% if field.help_text %}<small id="{{ field.auto_id }}_helptext">{{ field.help_text|safe }}</small>{% endif %}
+{% endif %}
+{{ field.errors }}{% if field.name == "new_category" %}</details>{% endif %}
+</div>
+{% endfor %}</div>

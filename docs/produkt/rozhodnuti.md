@@ -133,6 +133,20 @@ Změny čekají na implementaci. Před přechodem na přihlašování e-mailem o
 
 **Uzavření Q16.** Radim 18. 12. 2026 schválil přihlašovací e-mail pouze ke čtení a [šest kroků pro zrušení účtu](README.md#zrušení-účtu). Opětovné zadání hesla, jednorázový kód z ověřené schránky a výslovné potvrzení mají zabránit omylu i zneužití otevřené relace. Sedmidenní ochrannou lhůtu nezavádíme. Ověření adresy a obnova hesla zůstávají podle [D27](#d27). Týká se W25, W27 a F01. Čeká na implementaci.
 
+## D29
+
+**18. 12. 2026 · Schváleno Radimem v zadání implementace.** Pracovní název je Zápisník lektora. Pro celou aplikaci včetně mobilu platí [Vlaštovka 1.1](../../Podklady/Vlastovka.html) s písmem Nunito Sans a střídmým použitím dodaných kreseb. Nová verze začíná s čistou databází a novými smyšlenými daty. Původní aplikace a její data zůstávají oddělené, převod staré evidence se neprovádí. Prvním jazykem je čeština s přípravou na další překlady. Import z Excelu (Q02, W26) a odkaz na tabuli (Q10) se odkládají. Potřeba konkrétních překladů zůstává k ověření (Q09). [Návod a ověření](../../zapisnik/README.md).
+
+## D30
+
+**18. 12. 2026 · Schváleno Radimem po místním testování a zapracováno do Vlaštovky 1.1.** Lektor zapisuje přijaté platby a ručně určuje, které celé lekce a služby platba pokrývá. Jedna položka může být v rozpisu jediné platby. Platby se neslučují a nevzniká společný kredit. W14 odpadá. Toto rozhodnutí nahrazuje starší pravidla pro dělení úhrad, práci s kreditem a přechod z rozepsané lekce do Financí v D10, D14–D19, D21, D23 a D26. Zpětný zápis a datum příjmu zůstávají zachované.
+
+Ve Financích se akce rozbalují pod konkrétní položkou. Historie používá označení Rozpis platby. Stejná pravidla platí na mobilu. Navigace uchovává místo vstupu, seznam studentů filtruje při psaní bez ohledu na velikost písmen a diakritiku. Dopad na F02–F07, F09 a F11 ověřují [testy aplikace](../../zapisnik/book/tests.py) a [prohlížečové scénáře](../../zapisnik/qa.cjs). Dopad na původní evidenci popisuje [návod k migraci](../../zapisnik/README.md#rozpis-platby).
+
+## D31
+
+**18. 12. 2026 · Schváleno Radimem po ověření na telefonu.** Do šířky 680 px se hlavní navigace otevře tlačítkem mezi logem a účtem. V nabídce je zvýrazněná aktuální sekce. Jméno studenta a záložky Karta, Finance a Profil zůstávají viditelné pod hlavičkou. Širší obrazovky mají hlavní navigaci v řádku. Změna nezasahuje do dat. [Kontrola navigace](../../zapisnik/qa.cjs)
+
 ## Další záznam
 
 Použij další číslo D a krátký název. Uveď datum, stav (navrženo / schváleno / platí / nahrazeno / zamítnuto), kdo rozhodl a odkaz na zdroj. Doplň související Q a F, zvažované možnosti, důvod volby, dopady na stávající data a způsob ověření. Neznámé údaje označ jako nedoložené.

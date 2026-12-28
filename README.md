@@ -1,6 +1,14 @@
-# Lektorský zápisník
+# Zápisník lektora · v1.0.0-rc.1
+
+[Vlaštovka 1.1 na testovacím serveru](https://sessions.rb-now.cz/) · [Instalace a testování](zapisnik/README.md) · [Vizuální podklady](Podklady/README.md)
+
+Aktuální aplikace je ve složce [zapisnik](zapisnik/). Ve Windows ji po instalaci závislostí spustíte přes `.\zapisnik\start.ps1`. Otevřete [localhost na portu 8011](http://127.0.0.1:8011/). Používá vlastní databázi, migrace a ukázkový účet.
 
 [Produktová specifikace](docs/produkt/README.md) · [Rozhodnutí](docs/produkt/rozhodnuti.md) · [Otevřené otázky](docs/produkt/otazky.md) · [Změny](docs/produkt/zmeny.md)
+
+## Archiv původní aplikace
+
+Následující postupy, kořenový manage.py, Docker a konfigurace v deploy/ patří k původní aplikaci. Při nasazení nové verze použijte [návod Zápisníku](zapisnik/README.md#kód-a-provoz).
 
 Česká PWA pro samostatné lektory. Vychází z evidence v `docs/source` a používá současné webové logo, paletu, Nunito Sans a Open Sans. Každý účet má vlastní studenty, lekce, služby, platby a historii změn.
 

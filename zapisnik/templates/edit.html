@@ -1,0 +1,52 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}
+<form method="post" class="editor" {% if draft %}data-draft{% endif %}>
+{% csrf_token %}
+{% if draft %}<div class="notice" id="draft" hidden>{% translate "V zařízení je rozepsaný koncept." %}
+<button type="button" id="restore">{% translate "Obnovit" %}</button> <button type="button" id="forget">{% translate "Zahodit" %}</button></div>{% endif %}
+{% if error %}<p class="error" role="alert">{{ error }}</p>{% endif %}
+{% if quick %}
+<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="revision" value="{{ quick.version }}"><input type="hidden" name="paid" value="1">
+<h2>{{ quick }} · {{ quick.price|money }}</h2><p>{{ quick.student|default:"" }}{% if quick.customer %}{{ quick.customer }}{% endif %}</p>
+{% else %}{% include "fields.html" %}{% endif %}
+{% if can_pay %}
+<section class="pay" data-cost="{{ quick.price|default:0|raw }}" data-student="{{ linked|default:'' }}" data-date="{{ quick.date|date:'Y-m-d' }}" data-today="{{ today|date:'Y-m-d' }}">
+{% if not quick %}<label class="check"><input type="checkbox" name="paid" id="paid" {% if request.POST.paid %}checked{% endif %}> {% translate "Zaplaceno" %}</label>{% endif %}
+<div id="source" {% if not quick %}hidden{% endif %}>
+  <div id="chooser">
+    <label for="fund">{% translate "Platba" %}</label>
+    <select id="fund" name="source">
+      <option value="">{% translate "Vyberte platbu" %}</option>
+      <option value="new">{% translate "Vytvořit novou platbu" %}</option>
+      {% for p in sources %}
+      <option value="{{ p.pk }}" data-student="{{ p.student_id }}" data-free="{{ p.free|raw }}">{{ p.date|date:"j. n. Y" }} · {{ p.amount|money }}{% if p.method %} · {{ p.get_method_display }}{% endif %}{% if p.used %} · {% translate "Zbývá přiřadit" %} {{ p.free|money }}{% endif %}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div id="received"><label for="receipt">{% translate "Datum přijetí platby" %}</label><input id="receipt" name="received" type="date" value="{{ today|date:'Y-m-d' }}" max="{{ today|date:'Y-m-d' }}"></div>
+</div>
+</section>
+{% endif %}
+{% if payment and not external %}
+<section class="allocations">
+<div class="line"><h2>{% translate "Rozpis platby" %}</h2>{% if rows %}<button type="button" id="all">{% translate "Vybrat vše" %}</button>{% endif %}</div>
+{% for row in rows %}
+<label class="allocation">
+  <span class="check"><input type="checkbox" name="pick" value="{{ row.item.key }}" data-price="{{ row.item.price|raw }}" {% if row.checked %}checked{% endif %}>
+    <span>{{ row.item }}{% if row.item.start %} · {{ row.item.start|time:"H:i" }}{% endif %}{% if row.item.description %}<small>{{ row.item.description|truncatechars:64 }}</small>{% endif %}</span>
+  </span>
+  <strong>{{ row.item.price|money }}</strong>
+</label>
+{% empty %}<p>{% translate "Žádné nezaplacené lekce ani služby." %}</p>{% endfor %}
+<div class="summary" aria-live="polite">
+  <span>{% translate "Přiřazeno" %} <b id="used"></b></span>
+  <span><span id="balance-label">{% translate "Zbývá přiřadit" %}</span> <b id="free"></b></span>
+</div>
+</section>
+{% endif %}
+<div class="actions"><button type="submit" class="button">{% if quick %}＋ {% translate "Vytvořit novou platbu" %}{% else %}{% translate "Uložit" %}{% endif %}</button>
+<a href="{{ back }}">{% translate "Zrušit" %}</a>
+{% if can_delete %}<a class="danger" href="{% link 'payment_delete' payment.pk %}">{% translate "Smazat platbu" %}</a>{% endif %}</div>
+<small id="status" role="status"></small>
+</form>
+{% endblock %}

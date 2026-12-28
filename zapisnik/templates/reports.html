@@ -1,0 +1,39 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}
+{% if mode == 'due' %}
+<section class="block"><h2>{% translate "Nezaplacené lekce" %}</h2><small>{% translate "Všechna období včetně neaktivních studentů" %}</small>
+{% for s,d in debts %}<a class="row" id="student-{{ s.pk }}" href="{% link 'finance' s.pk origin='due' %}"><strong>{{ s }}</strong><span>{% translate "Počet lekcí" %} · {{ d.count }}</span><b>{{ d.due|money }} →</b></a>{% empty %}<p>✓ {% translate "Vše zaplaceno" %}</p>{% endfor %}</section>
+<section class="block"><h2>{% translate "Ostatní služby" %}</h2>{% for s in items %}{% include "service_row.html" %}{% empty %}<p>✓ {% translate "Vše zaplaceno" %}</p>{% endfor %}</section>
+{% if unassigned %}
+<details class="block" {% if request.GET.expanded %}open{% endif %}>
+  <summary>{% translate "Platby k přiřazení" %} ({{ unassigned|length }})</summary>
+  {% for p in unassigned %}
+    <a class="row" id="entry-{{ p.pk }}" href="{% link 'finance' p.student_id origin='due' entry=p.pk %}#payment-{{ p.pk }}">
+      <strong>{{ p.student }}</strong>
+      <span>{{ p.date|date:"j. n. Y" }}</span>
+      <b>{% include "unassigned.html" %} →</b>
+    </a>
+  {% endfor %}
+</details>
+{% endif %}
+{% else %}
+<div class="period"><a href="?m={{ prev|date:'Y-m' }}" aria-label="{% translate "Předchozí období" %}">←</a>
+<h2 class="highlight">{% if mode == 'month' %}{{ current|date:"F Y"|capfirst }}{% else %}{{ current|date:"Y" }}{% endif %}</h2>
+<a href="?m={{ next|date:'Y-m' }}" aria-label="{% translate "Další období" %}">→</a></div>
+<section class="stats">
+<div>{% translate "Počet lekcí" %}<strong>{{ stats.count }}</strong></div><div>{% translate "Odučeno" %}<strong>{{ stats.minutes|clock }}</strong></div>
+<div>{% translate "Výdělek celkem" %}<strong>{{ stats.earned|money }}</strong></div><div>{% translate "Přijaté platby" %}<strong class="teal">{{ stats.cash|money }}</strong></div>
+</section>
+{% if mode == 'month' %}
+<details class="block" {% if request.GET.expanded %}open{% endif %}><summary class="line"><h2>{% translate "Lekce podle studentů" %}</h2><b>{{ stats.teaching|money }} <span>⌄</span></b></summary>
+{% for s in people %}<a class="row" id="student-{{ s.student_id }}" href="{% link 'card' s.student_id origin='month' m=current|date:'Y-m' %}">{{ s.student__name }} <span>{% translate "Počet lekcí" %} · {{ s.count }}</span><b>{{ s.total|money }} →</b></a>{% empty %}<p>{% translate "V tomto měsíci žádné lekce." %}</p>{% endfor %}</details>
+<section class="block"><div class="line"><h2>{% translate "Ostatní služby" %}</h2><b>{{ stats.other|money }}</b></div>
+{% for c in categories %}<div class="row">{{ c.category__name }}<b>{{ c.total|money }}</b></div>{% empty %}<p>{% translate "V tomto měsíci žádné služby." %}</p>{% endfor %}</section>
+<p>{% translate "Výdělek vychází z data výuky a služeb. Platby zahrnují i zálohy a řídí se datem přijetí." %}</p>
+{% else %}
+<section class="block"><h2>{% translate "Výdělky po měsících" %}</h2>
+<div class="chart">{% for r in rows %}<a href="{% url 'reports' %}?m={{ r.date|date:'Y-m' }}" title="{{ r.date|date:'F' }} · {{ r.earned|money }}" aria-label="{{ r.date|date:'F' }} {{ r.earned|money }}"><i style="height:{{ r.height }}%"></i>{{ r.date|date:"n" }}</a>{% endfor %}</div></section>
+<div class="annual head"><span>{% translate "Měsíc" %}</span><span>{% translate "Lekce" %}</span><span>{% translate "Výdělek" %}</span><span>{% translate "Platby" %}</span></div>
+{% for r in rows %}<a class="annual" href="{% url 'reports' %}?m={{ r.date|date:'Y-m' }}"><b>{{ r.date|date:"F"|capfirst }}</b><span>{{ r.count }}</span><span>{{ r.earned|money }}</span><span>{{ r.cash|money }}</span></a>{% endfor %}
+<div class="annual head"><b>{% translate "Celkem" %}</b><span>{{ stats.count }}</span><span>{{ stats.earned|money }}</span><span>{{ stats.cash|money }}</span></div>
+{% endif %}{% endif %}{% endblock %}

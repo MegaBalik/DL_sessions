@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}<section class="block"><h2>{{ item }} · {{ item.price|money }}</h2>
+{% for a in parts %}<a class="row" href="{% url 'payment' a.payment_id %}">{{ a.payment.date|date:"j. n. Y" }}<b>{{ a.amount|money }} →</b></a>{% endfor %}</section>{% endblock %}

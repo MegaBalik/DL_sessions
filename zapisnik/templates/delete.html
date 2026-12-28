@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% load i18n static ui %}
+{% block content %}<form method="post" class="editor">{% csrf_token %}
+<input type="hidden" name="token" value="{{ token }}"><input type="hidden" name="revision" value="{{ obj.version }}">
+{% if error %}<p class="error">{{ error }}</p>{% endif %}
+{% if is_payment %}<h2>{{ obj.date|date:"j. F Y" }} · {{ obj.amount|money }}</h2>
+<p>{% translate "Příjem bude trvale odstraněn. Položky v rozpisu budou znovu nezaplacené." %}</p>
+{% for a in parts %}<p>{{ a.target }} · {{ a.amount|money }}</p>{% empty %}{% translate "Rozpis platby je prázdný." %}{% endfor %}
+{% else %}<h2>{{ obj }} · {{ obj.price|money }}</h2>
+{% if blocked %}<p>{% translate "Nejprve odeberte položku z rozpisu platby." %}</p>
+{% for a in parts %}<p><a href="{% link 'payment' a.payment_id %}">{{ a.payment.date|date:"j. n. Y" }} · {{ a.amount|money }} →</a></p>{% endfor %}
+{% else %}<p>{% translate "Záznam bude trvale odstraněn." %}</p>{% endif %}{% endif %}
+<div class="actions">{% if not blocked and not error %}<button class="button danger">{% translate "Trvale smazat" %}</button>{% endif %}
+<a href="{{ back }}">{% translate "Zpět" %}</a></div></form>{% endblock %}

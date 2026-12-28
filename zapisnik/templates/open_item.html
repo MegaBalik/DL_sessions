@@ -1,0 +1,23 @@
+{% load i18n static ui %}
+<details class="charge" id="{{ charge.key }}" name="unpaid">
+  <summary>
+    {% if service_item %}
+      <strong>{{ charge.category }}<small>{{ charge.date|date:"j. n. Y" }}{% if charge.description %} · {{ charge.description|truncatechars:64 }}{% endif %}</small></strong>
+    {% else %}
+      <strong>{{ charge.date|date:"j. n. Y" }}{% if charge.start %} · {{ charge.start|time:"H:i" }}{% endif %}</strong>
+    {% endif %}
+    <b>{{ charge.price|money }}</b>
+  </summary>
+  <div class="choices">
+    <a class="button" href="{% link 'payment_new' student.pk item=charge.key %}">＋ {% translate "Vytvořit novou platbu" %}</a>
+    {% if charge.candidates %}
+      <p>{% translate "Nebo použít existující platbu" %}</p>
+      {% for p in charge.candidates %}
+        <a class="candidate" href="{% link 'payment' p.pk item=charge.key %}">
+          {{ p.date|date:"j. n. Y" }} · {{ p.amount|money }}{% if p.method %} · {{ p.get_method_display }}{% endif %}{% if p.used %} · {% translate "Zbývá přiřadit" %} {{ p.free|money }}{% endif %} →
+        </a>
+      {% endfor %}
+    {% endif %}
+    {% if service_item %}<a class="service-link" href="{% link 'service' charge.pk via='finance' %}">{% translate "Detail služby" %} →</a>{% endif %}
+  </div>
+</details>
